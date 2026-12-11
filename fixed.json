@@ -8,7 +8,7 @@
       "name": "Plaid Developer Team",
       "url": "https://plaid.com"
     },
-    "version": "2020-09-14_1.822.2"
+    "version": "2020-09-14_1.822.3"
   },
   "servers": [
     {
@@ -9641,7 +9641,7 @@
           "plaid"
         ],
         "summary": "Fire a test webhook",
-        "description": "The \u0060/sandbox/item/fire_webhook\u0060 endpoint is used to test that code correctly handles webhooks. This endpoint can trigger the following webhooks:\n\n\u0060DEFAULT_UPDATE\u0060: Webhook to be fired for a given Sandbox Item simulating a default update event for the respective product as specified with the \u0060webhook_type\u0060 in the request body. Valid Sandbox \u0060DEFAULT_UPDATE\u0060 webhook types include: \u0060AUTH\u0060, \u0060IDENTITY\u0060, \u0060TRANSACTIONS\u0060, \u0060INVESTMENTS_TRANSACTIONS\u0060, \u0060LIABILITIES\u0060, \u0060HOLDINGS\u0060. If the Item does not support the product, a \u0060SANDBOX_PRODUCT_NOT_ENABLED\u0060 error will result.\n\n\u0060NEW_ACCOUNTS_AVAILABLE\u0060: Fired to indicate that a new account is available on the Item and you can launch update mode to request access to it.\n\n\u0060SMS_MICRODEPOSITS_VERIFICATION\u0060: Fired when a given Same-Day Micro-deposit Item is verified via SMS verification.\n\n\u0060LOGIN_REPAIRED\u0060: Fired when an Item recovers from the \u0060ITEM_LOGIN_REQUIRED\u0060 without the user going through update mode in your app.\n\n\u0060PENDING_DISCONNECT\u0060: Fired when an Item will stop working in the near future (e.g. due to a planned bank migration) and must be sent through update mode to continue working.\n\n\u0060CONSENT_UPDATED\u0060: Fired when the user changes the consent duration at their institution and the Item\u0027s \u0060consent_expiration_time\u0060 changes. Sandbox Items have no stored consent expiration, so the payload\u0027s \u0060consent_expiration_time\u0060 is one year from the time the webhook is fired.\n\n\u0060RECURRING_TRANSACTIONS_UPDATE\u0060: Recurring Transactions webhook to be fired for a given Sandbox Item. If your client is not enabled for Recurring Transactions, a \u0060SANDBOX_PRODUCT_NOT_ENABLED\u0060 error will result.\n\n\u0060SYNC_UPDATES_AVAILABLE\u0060: Transactions webhook to be fired for a given Sandbox Item.  If your client is not enabled for Transactions, a \u0060SANDBOX_PRODUCT_NOT_ENABLED\u0060 error will result.\n\n\u0060PRODUCT_READY\u0060: Assets webhook to be fired when a given asset report has been successfully generated. If the Item does not support Assets, a \u0060SANDBOX_PRODUCT_NOT_ENABLED\u0060 error will result.\n\n\u0060ERROR\u0060: Assets webhook to be fired when asset report generation has failed. If the Item does not support Assets, a \u0060SANDBOX_PRODUCT_NOT_ENABLED\u0060 error will result.\n\n\u0060USER_PERMISSION_REVOKED\u0060: Indicates an end user has revoked the permission that they previously granted to access an Item. May not always fire upon revocation, as some institutions\u0027 consent portals do not trigger this webhook. Upon receiving this webhook, it is recommended to delete any stored data from Plaid associated with the account or Item.\n\n\u0060USER_ACCOUNT_REVOKED\u0060: Fired when an end user has revoked access to their account on the Data Provider\u0027s portal. This webhook is currently sent only for Chase, PNC, and Truist Items, but may be sent in the future for other financial institutions. Upon receiving this webhook, it is recommended to delete any stored data from Plaid associated with the account or Item.\n\nNote that this endpoint is provided for developer ease-of-use and is not required for testing webhooks; webhooks will also fire in Sandbox under the same conditions that they would in Production (except for webhooks of type \u0060TRANSFER\u0060).",
+        "description": "The \u0060/sandbox/item/fire_webhook\u0060 endpoint is used to test that code correctly handles webhooks. This endpoint can trigger the following webhooks:\n\n\u0060DEFAULT_UPDATE\u0060: Webhook to be fired for a given Sandbox Item simulating a default update event for the respective product as specified with the \u0060webhook_type\u0060 in the request body. Valid Sandbox \u0060DEFAULT_UPDATE\u0060 webhook types include: \u0060AUTH\u0060, \u0060IDENTITY\u0060, \u0060TRANSACTIONS\u0060, \u0060INVESTMENTS_TRANSACTIONS\u0060, \u0060LIABILITIES\u0060, \u0060HOLDINGS\u0060. If the Item does not support the product, a \u0060SANDBOX_PRODUCT_NOT_ENABLED\u0060 error will result.\n\n\u0060NEW_ACCOUNTS_AVAILABLE\u0060: Fired to indicate that a new account is available on the Item and you can launch update mode to request access to it.\n\n\u0060SMS_MICRODEPOSITS_VERIFICATION\u0060: Fired when a given Same-Day Micro-deposit Item is verified via SMS verification.\n\n\u0060LOGIN_REPAIRED\u0060: Fired when an Item recovers from the \u0060ITEM_LOGIN_REQUIRED\u0060 without the user going through update mode in your app.\n\n\u0060PENDING_DISCONNECT\u0060: Fired when an Item will stop working in the near future (e.g. due to a planned bank migration) and must be sent through update mode to continue working.\n\n\u0060CONSENT_UPDATED\u0060: Fired when the user changes the consent duration at their institution and the Item\u0027s \u0060consent_expiration_time\u0060 changes. The payload\u0027s \u0060consent_expiration_time\u0060 is the Item\u0027s, or one year from the time the webhook is fired if the Item has none.\n\n\u0060PENDING_EXPIRATION\u0060: Fired when an Item\u0027s access consent is expiring in 7 days, for Items at institutions in Europe (including the UK). The payload\u0027s \u0060consent_expiration_time\u0060 is the Item\u0027s, or 7 days from the time the webhook is fired if the Item has none.\n\n\u0060RECURRING_TRANSACTIONS_UPDATE\u0060: Recurring Transactions webhook to be fired for a given Sandbox Item. If your client is not enabled for Recurring Transactions, a \u0060SANDBOX_PRODUCT_NOT_ENABLED\u0060 error will result.\n\n\u0060SYNC_UPDATES_AVAILABLE\u0060: Transactions webhook to be fired for a given Sandbox Item.  If your client is not enabled for Transactions, a \u0060SANDBOX_PRODUCT_NOT_ENABLED\u0060 error will result.\n\n\u0060PRODUCT_READY\u0060: Assets webhook to be fired when a given asset report has been successfully generated. If the Item does not support Assets, a \u0060SANDBOX_PRODUCT_NOT_ENABLED\u0060 error will result.\n\n\u0060ERROR\u0060: Assets webhook to be fired when asset report generation has failed. If the Item does not support Assets, a \u0060SANDBOX_PRODUCT_NOT_ENABLED\u0060 error will result.\n\n\u0060USER_PERMISSION_REVOKED\u0060: Indicates an end user has revoked the permission that they previously granted to access an Item. May not always fire upon revocation, as some institutions\u0027 consent portals do not trigger this webhook. Upon receiving this webhook, it is recommended to delete any stored data from Plaid associated with the account or Item.\n\n\u0060USER_ACCOUNT_REVOKED\u0060: Fired when an end user has revoked access to their account on the Data Provider\u0027s portal. This webhook is currently sent only for Chase, PNC, and Truist Items, but may be sent in the future for other financial institutions. Upon receiving this webhook, it is recommended to delete any stored data from Plaid associated with the account or Item.\n\nNote that this endpoint is provided for developer ease-of-use and is not required for testing webhooks; webhooks will also fire in Sandbox under the same conditions that they would in Production (except for webhooks of type \u0060TRANSFER\u0060).",
         "externalDocs": {
           "url": "/api/sandbox/#sandboxitemfire_webhook"
         },
@@ -107861,6 +107861,7 @@
           "USER_ACCOUNT_REVOKED",
           "PENDING_DISCONNECT",
           "CONSENT_UPDATED",
+          "PENDING_EXPIRATION",
           "RECURRING_TRANSACTIONS_UPDATE",
           "LOGIN_REPAIRED",
           "SYNC_UPDATES_AVAILABLE",
@@ -107877,6 +107878,7 @@
           "USER_ACCOUNT_REVOKED",
           "PENDING_DISCONNECT",
           "CONSENT_UPDATED",
+          "PENDING_EXPIRATION",
           "RECURRING_TRANSACTIONS_UPDATE",
           "LOGIN_REPAIRED",
           "SYNC_UPDATES_AVAILABLE",
@@ -107918,6 +107920,10 @@
             {
               "value": "CONSENT_UPDATED",
               "name": "ConsentUpdated"
+            },
+            {
+              "value": "PENDING_EXPIRATION",
+              "name": "PendingExpiration"
             },
             {
               "value": "RECURRING_TRANSACTIONS_UPDATE",

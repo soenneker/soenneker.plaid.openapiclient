@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.Plaid.OpenApiClient.Models
 {
     /// <summary>
-    /// A free-form map of client-supplied risk-relevant context for this authorization. Plaid may use these attributes to inform future versions of our risk models.The following limitations apply:Keys must match the regular expression `^[A-Za-z0-9_.-]{1,40}$`Values must be strings (no nested objects, arrays, numbers, or booleans allowed; stringify non-string values client-side)Maximum of 50 key/value pairsMaximum value length of 500 charactersDo not include personally identifiable information or other sensitive data.
+    /// A free-form map of client-supplied risk-relevant context for this authorization. For guarantee requests, Plaid uses these attributes when evaluating the guarantee. Plaid may also use them to inform future versions of its risk models.The following limitations apply:Keys must match the regular expression `^[A-Za-z0-9_.-]{1,40}$`Values must be strings (no nested objects, arrays, numbers, or booleans allowed; stringify non-string values client-side)Maximum of 50 key/value pairsMaximum value length of 500 charactersDo not include personally identifiable information or other sensitive data.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class TransferAuthorizationCreateRequestCustomAttributes : IAdditionalDataHolder, IParsable

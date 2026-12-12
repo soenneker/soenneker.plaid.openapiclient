@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.Plaid.OpenApiClient.Models
 {
     /// <summary>
-    /// Configuration parameters for EU flows
+    /// Deprecated. Configured Modular Link, which is no longer supported.
     /// </summary>
     [Obsolete("")]
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
@@ -25,7 +25,8 @@ namespace Soenneker.Plaid.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>If `true`, open Link without an initial UI. Defaults to `false`.</summary>
+        /// <summary>Deprecated. Opened Link in Modular Link mode, without an initial UI. Modular Link is no longer supported.</summary>
+        [Obsolete("")]
         public bool? Headless { get => _explicitNullValueHeadless; set { _explicitNullValueHeadless = value; AdditionalData?.Remove("headless"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("headless"); else _explicitNullProperties?.Remove("headless"); } }
         private bool? _explicitNullValueHeadless = default!;
         /// <summary>

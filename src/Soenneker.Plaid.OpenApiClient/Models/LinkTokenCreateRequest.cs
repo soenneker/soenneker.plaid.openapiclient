@@ -298,7 +298,7 @@ namespace Soenneker.Plaid.OpenApiClient.Models
         /// <summary>If `true`, enable linking multiple items in the same Link session. Defaults to `false`.</summary>
         public bool? EnableMultiItemLink { get => _explicitNullValueEnableMultiItemLink; set { _explicitNullValueEnableMultiItemLink = value; AdditionalData?.Remove("enable_multi_item_link"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("enable_multi_item_link"); else _explicitNullProperties?.Remove("enable_multi_item_link"); } }
         private bool? _explicitNullValueEnableMultiItemLink = default!;
-        /// <summary>Configuration parameters for EU flows</summary>
+        /// <summary>Deprecated. Configured Modular Link, which is no longer supported.</summary>
         [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable

@@ -25219,9 +25219,9 @@
           "plaid"
         ],
         "summary": "Report a return recovery",
-        "description": "Use the \u0060/transfer/return/recover\u0060 endpoint to notify Plaid that you have recovered some or all of the loss on a returned guaranteed transfer.\n\nRecovery can be reported in full or in parts; the sum of recovered amounts across calls cannot exceed the guaranteed amount of the original transfer.",
+        "description": "Use the \u0060/transfer/return/recover\u0060 endpoint to notify Plaid that you have recovered some or all of the loss on a returned guaranteed transfer.\n\nRecovery can be reported in full or in parts; the sum of recovered amounts across calls cannot exceed the guaranteed amount of the original transfer.\n\nThis endpoint is available only if joint return recovery is enabled for your client. To enable it, contact your account manager.",
         "externalDocs": {
-          "url": "none"
+          "url": "/api/products/transfer/guaranteed-payments/#transferreturnrecover"
         },
         "operationId": "TransferReturnRecover",
         "requestBody": {
@@ -25263,8 +25263,7 @@
             }
           }
         }
-      },
-      "x-hidden-from-docs": true
+      }
     },
     "/transfer/refund/get": {
       "post": {
@@ -41349,10 +41348,11 @@
         "properties": {
           "headless": {
             "type": "boolean",
-            "description": "If \u0060true\u0060, open Link without an initial UI. Defaults to \u0060false\u0060."
+            "description": "Deprecated. Opened Link in Modular Link mode, without an initial UI. Modular Link is no longer supported.",
+            "deprecated": true
           }
         },
-        "description": "Configuration parameters for EU flows",
+        "description": "Deprecated. Configured Modular Link, which is no longer supported.",
         "deprecated": true,
         "x-hidden-from-docs": true
       },
@@ -42690,7 +42690,7 @@
           "causes": {
             "type": "array",
             "items": {},
-            "description": "In this product, a request can pertain to more than one Item. If an error is returned for such a request, \u0060causes\u0060 will return an array of errors containing a breakdown of these errors on the individual Item level, if any can be identified.\n\n\u0060causes\u0060 will be provided for the \u0060error_type\u0060 \u0060ASSET_REPORT_ERROR\u0060 or \u0060CHECK_REPORT_ERROR\u0060, and for the \u0060USER_ERROR\u0060 codes \u0060USER_ITEM_ASSOCIATION_FAILED\u0060 and \u0060USER_ITEM_REMOVAL_FAILED\u0060. \u0060causes\u0060 will also not be populated inside an error nested within a \u0060warning\u0060 object."
+            "description": "In this product, a request can pertain to more than one Item. If an error is returned for such a request, \u0060causes\u0060 will return an array of errors containing a breakdown of these errors on the individual Item level, if any can be identified.\n\n\u0060causes\u0060 will be provided for the \u0060error_type\u0060 \u0060ASSET_REPORT_ERROR\u0060, \u0060CHECK_REPORT_ERROR\u0060, or \u0060CRA_REPORT_ERROR\u0060, and for the \u0060USER_ERROR\u0060 codes \u0060USER_ITEM_ASSOCIATION_FAILED\u0060 and \u0060USER_ITEM_REMOVAL_FAILED\u0060. \u0060causes\u0060 will also not be populated inside an error nested within a \u0060warning\u0060 object."
           },
           "status": {
             "type": "integer",
@@ -48271,7 +48271,7 @@
           "causes": {
             "type": "array",
             "items": {},
-            "description": "In this product, a request can pertain to more than one Item. If an error is returned for such a request, \u0060causes\u0060 will return an array of errors containing a breakdown of these errors on the individual Item level, if any can be identified.\n\n\u0060causes\u0060 will be provided for the \u0060error_type\u0060 \u0060ASSET_REPORT_ERROR\u0060 or \u0060CHECK_REPORT_ERROR\u0060, and for the \u0060USER_ERROR\u0060 codes \u0060USER_ITEM_ASSOCIATION_FAILED\u0060 and \u0060USER_ITEM_REMOVAL_FAILED\u0060. \u0060causes\u0060 will also not be populated inside an error nested within a \u0060warning\u0060 object."
+            "description": "In this product, a request can pertain to more than one Item. If an error is returned for such a request, \u0060causes\u0060 will return an array of errors containing a breakdown of these errors on the individual Item level, if any can be identified.\n\n\u0060causes\u0060 will be provided for the \u0060error_type\u0060 \u0060ASSET_REPORT_ERROR\u0060, \u0060CHECK_REPORT_ERROR\u0060, or \u0060CRA_REPORT_ERROR\u0060, and for the \u0060USER_ERROR\u0060 codes \u0060USER_ITEM_ASSOCIATION_FAILED\u0060 and \u0060USER_ITEM_REMOVAL_FAILED\u0060. \u0060causes\u0060 will also not be populated inside an error nested within a \u0060warning\u0060 object."
           },
           "status": {
             "type": "integer",
@@ -50802,7 +50802,7 @@
             "description": "The user agent of the device being used to initiate the authorization."
           }
         },
-        "description": "Information about the device being used to initiate the authorization. These fields are not currently incorporated into the risk check."
+        "description": "Information about the device being used to initiate the authorization. Plaid sends these fields to its risk evaluation for the authorization, including guarantee decisions."
       },
       "TransferDevice": {
         "title": "TransferDevice",
@@ -58834,7 +58834,7 @@
             "maximum": 731,
             "minimum": 0,
             "type": "integer",
-            "description": "The number of days of history to include in Plaid Check products. Maximum is 731. If a value lower than 180 is provided, a minimum of 180 days of history will be requested.",
+            "description": "The number of days of history to include in Plaid Check products. Maximum is 731. If a value lower than 180 is provided, a minimum of 180 days of history will be requested. Required when \u0060consumer_report_permissible_purpose\u0060 is set, unless the only Plaid Check product is \u0060cra_network_insights\u0060 or the Link token is for update mode.",
             "nullable": true
           },
           "days_required": {
@@ -104736,7 +104736,7 @@
             "nullable": true
           }
         },
-        "description": "Typed attributes of the end user that Plaid models directly in transfer authorization decisioning. Use \u0060custom_attributes\u0060 for any other risk-relevant context.\n"
+        "description": "Typed attributes of the end user that Plaid uses when evaluating a guarantee request. Use \u0060custom_attributes\u0060 for any other risk-relevant context.\n"
       },
       "TransferCreateRequestType": {
         "title": "TransferType",
@@ -107585,7 +107585,7 @@
           "maxLength": 500,
           "type": "string"
         },
-        "description": "A free-form map of client-supplied risk-relevant context for this authorization. Plaid may use these attributes to inform future versions of our risk models.\n\nThe following limitations apply:\nKeys must match the regular expression \u0060^[A-Za-z0-9_.-]{1,40}$\u0060\nValues must be strings (no nested objects, arrays, numbers, or booleans allowed; stringify non-string values client-side)\nMaximum of 50 key/value pairs\nMaximum value length of 500 characters\n\nDo not include personally identifiable information or other sensitive data.\n",
+        "description": "A free-form map of client-supplied risk-relevant context for this authorization. For guarantee requests, Plaid uses these attributes when evaluating the guarantee. Plaid may also use them to inform future versions of its risk models.\n\nThe following limitations apply:\nKeys must match the regular expression \u0060^[A-Za-z0-9_.-]{1,40}$\u0060\nValues must be strings (no nested objects, arrays, numbers, or booleans allowed; stringify non-string values client-side)\nMaximum of 50 key/value pairs\nMaximum value length of 500 characters\n\nDo not include personally identifiable information or other sensitive data.\n",
         "nullable": true
       },
       "TransferCreateRequestMetadata": {
@@ -119388,7 +119388,7 @@
         "maxLength": 500,
         "type": "string"
       },
-      "description": "A free-form map of client-supplied risk-relevant context for this authorization. Plaid may use these attributes to inform future versions of our risk models.\n\nThe following limitations apply:\nKeys must match the regular expression \u0060^[A-Za-z0-9_.-]{1,40}$\u0060\nValues must be strings (no nested objects, arrays, numbers, or booleans allowed; stringify non-string values client-side)\nMaximum of 50 key/value pairs\nMaximum value length of 500 characters\n\nDo not include personally identifiable information or other sensitive data.\n",
+      "description": "A free-form map of client-supplied risk-relevant context for this authorization. For guarantee requests, Plaid uses these attributes when evaluating the guarantee. Plaid may also use them to inform future versions of its risk models.\n\nThe following limitations apply:\nKeys must match the regular expression \u0060^[A-Za-z0-9_.-]{1,40}$\u0060\nValues must be strings (no nested objects, arrays, numbers, or booleans allowed; stringify non-string values client-side)\nMaximum of 50 key/value pairs\nMaximum value length of 500 characters\n\nDo not include personally identifiable information or other sensitive data.\n",
       "nullable": true
     },
     "TransferAuthorizationUserAttributes": {
@@ -119409,7 +119409,7 @@
           "nullable": true
         }
       },
-      "description": "Typed attributes of the end user that Plaid models directly in transfer authorization decisioning. Use \u0060custom_attributes\u0060 for any other risk-relevant context.\n",
+      "description": "Typed attributes of the end user that Plaid uses when evaluating a guarantee request. Use \u0060custom_attributes\u0060 for any other risk-relevant context.\n",
       "nullable": true
     },
     "TransferReturnRecoverTransferId": {
@@ -126663,7 +126663,7 @@
         "causes": {
           "type": "array",
           "items": {},
-          "description": "In this product, a request can pertain to more than one Item. If an error is returned for such a request, \u0060causes\u0060 will return an array of errors containing a breakdown of these errors on the individual Item level, if any can be identified.\n\n\u0060causes\u0060 will be provided for the \u0060error_type\u0060 \u0060ASSET_REPORT_ERROR\u0060 or \u0060CHECK_REPORT_ERROR\u0060, and for the \u0060USER_ERROR\u0060 codes \u0060USER_ITEM_ASSOCIATION_FAILED\u0060 and \u0060USER_ITEM_REMOVAL_FAILED\u0060. \u0060causes\u0060 will also not be populated inside an error nested within a \u0060warning\u0060 object."
+          "description": "In this product, a request can pertain to more than one Item. If an error is returned for such a request, \u0060causes\u0060 will return an array of errors containing a breakdown of these errors on the individual Item level, if any can be identified.\n\n\u0060causes\u0060 will be provided for the \u0060error_type\u0060 \u0060ASSET_REPORT_ERROR\u0060, \u0060CHECK_REPORT_ERROR\u0060, or \u0060CRA_REPORT_ERROR\u0060, and for the \u0060USER_ERROR\u0060 codes \u0060USER_ITEM_ASSOCIATION_FAILED\u0060 and \u0060USER_ITEM_REMOVAL_FAILED\u0060. \u0060causes\u0060 will also not be populated inside an error nested within a \u0060warning\u0060 object."
         },
         "status": {
           "type": "integer",
@@ -126734,7 +126734,7 @@
         "causes": {
           "type": "array",
           "items": {},
-          "description": "In this product, a request can pertain to more than one Item. If an error is returned for such a request, \u0060causes\u0060 will return an array of errors containing a breakdown of these errors on the individual Item level, if any can be identified.\n\n\u0060causes\u0060 will be provided for the \u0060error_type\u0060 \u0060ASSET_REPORT_ERROR\u0060 or \u0060CHECK_REPORT_ERROR\u0060, and for the \u0060USER_ERROR\u0060 codes \u0060USER_ITEM_ASSOCIATION_FAILED\u0060 and \u0060USER_ITEM_REMOVAL_FAILED\u0060. \u0060causes\u0060 will also not be populated inside an error nested within a \u0060warning\u0060 object."
+          "description": "In this product, a request can pertain to more than one Item. If an error is returned for such a request, \u0060causes\u0060 will return an array of errors containing a breakdown of these errors on the individual Item level, if any can be identified.\n\n\u0060causes\u0060 will be provided for the \u0060error_type\u0060 \u0060ASSET_REPORT_ERROR\u0060, \u0060CHECK_REPORT_ERROR\u0060, or \u0060CRA_REPORT_ERROR\u0060, and for the \u0060USER_ERROR\u0060 codes \u0060USER_ITEM_ASSOCIATION_FAILED\u0060 and \u0060USER_ITEM_REMOVAL_FAILED\u0060. \u0060causes\u0060 will also not be populated inside an error nested within a \u0060warning\u0060 object."
         },
         "status": {
           "type": "integer",

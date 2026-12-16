@@ -41858,8 +41858,8 @@
             "type": "boolean",
             "description": "A flag specifying whether the end user has already agreed to a privacy policy specifying that their data will be shared with Plaid for verification purposes.\n\nIf \u0060gave_consent\u0060 is set to \u0060true\u0060, the \u0060accept_tos\u0060 step will be marked as \u0060skipped\u0060 and the end user\u0027s session will start at the next step requirement.",
             "default": false,
-            "example": true,
-            "x-hidden-from-docs": true
+            "x-hidden-from-docs": true,
+            "example": true
           },
           "gave_consent": {
             "title": "IdentityVerificationConsent",
@@ -79490,8 +79490,8 @@
         "type": "string",
         "description": "Specifying \u0060user.client_user_id\u0060 is deprecated. Please provide \u0060client_user_id\u0060 at the root level instead.",
         "nullable": true,
-        "example": "your-db-id-3b24110",
-        "deprecated": true
+        "deprecated": true,
+        "example": "your-db-id-3b24110"
       },
       "DocumentAnalysis": {
         "required": [
@@ -80542,8 +80542,8 @@
         ],
         "type": "string",
         "description": "An enum indicating the match type between data provided by user and data checked against an external data source.\n\n\n\u0060match\u0060 indicates that the provided input data was a strong match against external data.\n\n\u0060partial_match\u0060 indicates the data approximately matched against external data. For example, \u0022Knope\u0022 vs. \u0022Knope-Wyatt\u0022 for last name.\n\n\u0060no_match\u0060 indicates that Plaid was able to perform a check against an external data source and it did not match the provided input data.\n\n\u0060no_data\u0060 indicates that Plaid was unable to find external data to compare against the provided input data.\n\n\u0060no_input\u0060 indicates that Plaid was unable to perform a check because no information was provided for this field by the end user.",
-        "example": "match",
         "x-hidden-from-docs": true,
+        "example": "match",
         "x-ms-enum": {
           "name": "HiddenMatchSummaryCode",
           "modelAsString": false,
@@ -82655,8 +82655,8 @@
         ],
         "type": "string",
         "description": "The Social Security Administration (SSA) match result for the person\u0027s name, date of birth, and Social Security number.\n\n\u0060match\u0060 indicates that the provided information matches SSA records.\n\n\u0060no_match\u0060 indicates that the provided information does not match SSA records.\n\n\u0060no_data\u0060 indicates that no SSA match result is available.",
-        "example": "match",
         "x-hidden-from-docs": true,
+        "example": "match",
         "x-ms-enum": {
           "name": "KycCheckSsaMatchStatus",
           "modelAsString": false,
@@ -103981,8 +103981,8 @@
         ],
         "type": "string",
         "description": "The status of this Identity Verification attempt.\n\n\n\u0060active\u0060 - The Identity Verification attempt is incomplete. The user may have completed part of the session, but has neither failed nor passed.\n\n\u0060success\u0060 - The Identity Verification attempt has completed, passing all steps defined to the associated Identity Verification template.\n\n\u0060failed\u0060 - The user failed one or more steps in the session and was told to contact support.\n\n\u0060expired\u0060 - The Identity Verification attempt was active for a long period of time without being completed and was automatically marked as expired. Note that sessions currently do not expire. Automatic expiration is expected to be enabled in the future.\n\n\u0060canceled\u0060 - The Identity Verification attempt was canceled, either via the dashboard by a user, or via API. The user may have completed part of the session, but has neither failed nor passed.\n\n\u0060pending_review\u0060 - The Identity Verification attempt template was configured to perform a screening that had one or more hits needing review.",
-        "example": "success",
         "x-hidden-from-docs": true,
+        "example": "success",
         "x-ms-enum": {
           "name": "UserAccountSessionGetResponseIdvSessionStatus",
           "modelAsString": false,
@@ -106084,8 +106084,8 @@
         ],
         "type": "string",
         "description": "The Social Security Administration (SSA) match result for the person\u0027s name, date of birth, and Social Security number.\n\n\u0060match\u0060 indicates that the provided information matches SSA records.\n\n\u0060no_match\u0060 indicates that the provided information does not match SSA records.\n\n\u0060no_data\u0060 indicates that no SSA match result is available.",
-        "example": "match",
         "x-hidden-from-docs": true,
+        "example": "match",
         "x-ms-enum": {
           "name": "KycCheckSsaAnalysisNameMatch",
           "modelAsString": false,
@@ -106113,8 +106113,8 @@
         ],
         "type": "string",
         "description": "The Social Security Administration (SSA) match result for the person\u0027s name, date of birth, and Social Security number.\n\n\u0060match\u0060 indicates that the provided information matches SSA records.\n\n\u0060no_match\u0060 indicates that the provided information does not match SSA records.\n\n\u0060no_data\u0060 indicates that no SSA match result is available.",
-        "example": "match",
         "x-hidden-from-docs": true,
+        "example": "match",
         "x-ms-enum": {
           "name": "KycCheckSsaAnalysisDateOfBirthMatch",
           "modelAsString": false,
@@ -106142,8 +106142,8 @@
         ],
         "type": "string",
         "description": "The Social Security Administration (SSA) match result for the person\u0027s name, date of birth, and Social Security number.\n\n\u0060match\u0060 indicates that the provided information matches SSA records.\n\n\u0060no_match\u0060 indicates that the provided information does not match SSA records.\n\n\u0060no_data\u0060 indicates that no SSA match result is available.",
-        "example": "match",
         "x-hidden-from-docs": true,
+        "example": "match",
         "x-ms-enum": {
           "name": "KycCheckSsaAnalysisSsnMatch",
           "modelAsString": false,
@@ -106171,8 +106171,8 @@
         ],
         "type": "string",
         "description": "The Social Security Administration (SSA) match result for the person\u0027s name, date of birth, and Social Security number.\n\n\u0060match\u0060 indicates that the provided information matches SSA records.\n\n\u0060no_match\u0060 indicates that the provided information does not match SSA records.\n\n\u0060no_data\u0060 indicates that no SSA match result is available.",
-        "example": "match",
         "x-hidden-from-docs": true,
+        "example": "match",
         "x-ms-enum": {
           "name": "KycCheckSsaAnalysisOtherMatch",
           "modelAsString": false,
@@ -126305,8 +126305,8 @@
       "type": "boolean",
       "description": "A flag specifying whether the end user has already agreed to a privacy policy specifying that their data will be shared with Plaid for verification purposes.\n\nIf \u0060gave_consent\u0060 is set to \u0060true\u0060, the \u0060accept_tos\u0060 step will be marked as \u0060skipped\u0060 and the end user\u0027s session will start at the next step requirement.",
       "default": false,
-      "example": true,
-      "x-hidden-from-docs": true
+      "x-hidden-from-docs": true,
+      "example": true
     },
     "InvestmentAccountBalanceAllOf2": {
       "required": [

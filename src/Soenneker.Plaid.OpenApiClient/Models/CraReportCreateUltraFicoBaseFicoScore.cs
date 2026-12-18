@@ -38,7 +38,7 @@ namespace Soenneker.Plaid.OpenApiClient.Models
         /// <summary>The credit bureau that provided the base FICO score.</summary>
         public global::Soenneker.Plaid.OpenApiClient.Models.CraUltraFicoBureau? Bureau { get => _explicitNullValueBureau; set { _explicitNullValueBureau = value; AdditionalData?.Remove("bureau"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("bureau"); else _explicitNullProperties?.Remove("bureau"); } }
         private global::Soenneker.Plaid.OpenApiClient.Models.CraUltraFicoBureau? _explicitNullValueBureau = default!;
-        /// <summary>Whether inquiries adversely affected the score but were not represented in the reason codes. Sometimes referred to as the FACTA Flag.</summary>
+        /// <summary>Whether inquiries adversely affected the score but were not represented in the reason codes. Sometimes referred to as the FACTA Flag. If `true`, `reason_codes` must contain exactly four entries.</summary>
         public bool? DidInquiriesAdverselyAffectScore { get => _explicitNullValueDidInquiriesAdverselyAffectScore; set { _explicitNullValueDidInquiriesAdverselyAffectScore = value; AdditionalData?.Remove("did_inquiries_adversely_affect_score"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("did_inquiries_adversely_affect_score"); else _explicitNullProperties?.Remove("did_inquiries_adversely_affect_score"); } }
         private bool? _explicitNullValueDidInquiriesAdverselyAffectScore = default!;
         /// <summary>The reason codes associated with the score, in priority order.</summary>

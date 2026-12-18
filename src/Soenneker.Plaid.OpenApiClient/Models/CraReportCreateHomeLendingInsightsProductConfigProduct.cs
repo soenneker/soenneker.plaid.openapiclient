@@ -3,13 +3,13 @@ using System.Runtime.Serialization;
 using System;
 namespace Soenneker.Plaid.OpenApiClient.Models
 {
-    /// <summary>The Base Report product discriminator.</summary>
+    /// <summary>Set to `cra_home_lending_insights` to request the Home Lending Insights product.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    public enum CraBaseReportProductConfigProduct
+    public enum CraReportCreateHomeLendingInsightsProductConfigProduct
     {
-        [EnumMember(Value = "cra_base_report")]
+        [EnumMember(Value = "cra_home_lending_insights")]
         #pragma warning disable CS1591
-        CraBaseReport,
+        CraHomeLendingInsights,
         #pragma warning restore CS1591
     }
 }

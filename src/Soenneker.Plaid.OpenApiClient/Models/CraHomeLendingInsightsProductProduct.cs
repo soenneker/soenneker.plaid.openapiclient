@@ -3,13 +3,13 @@ using System.Runtime.Serialization;
 using System;
 namespace Soenneker.Plaid.OpenApiClient.Models
 {
-    /// <summary>The Income Insights product discriminator.</summary>
+    /// <summary>The Home Lending Insights product discriminator.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    public enum CraIncomeInsightsProductConfigProduct
+    public enum CraHomeLendingInsightsProductProduct
     {
-        [EnumMember(Value = "cra_income_insights")]
+        [EnumMember(Value = "cra_home_lending_insights")]
         #pragma warning disable CS1591
-        CraIncomeInsights,
+        CraHomeLendingInsights,
         #pragma warning restore CS1591
     }
 }

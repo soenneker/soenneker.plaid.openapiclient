@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.Plaid.OpenApiClient.Models
 {
     /// <summary>
-    /// Names the Home Lending product at a given version.
+    /// Deprecated. Identifies a version of Home Lending Insights by its legacy product name. Use `cra_home_lending_insights`.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class CraReportGetRequestProductCraHomeLendingProduct : global::Soenneker.Plaid.OpenApiClient.Models.CraReportGetRequestProduct, IParsable

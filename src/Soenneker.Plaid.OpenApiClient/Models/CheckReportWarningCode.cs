@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace Soenneker.Plaid.OpenApiClient.Models
 {
-    /// <summary>The warning code identifies a specific kind of warning.`IDENTITY_UNAVAILABLE`:  Account-owner information is not available.`TRANSACTIONS_UNAVAILABLE`: Transactions information associated with Credit and Depository accounts are unavailable.`USER_FRAUD_ALERT`: The user has placed a fraud alert on their Plaid Check consumer report due to suspected fraud. Please note that when a fraud alert is in place, the recipient of the consumer report has an obligation to verify the consumer&apos;s identity.</summary>
+    /// <summary>The warning code identifies a specific kind of warning.`IDENTITY_UNAVAILABLE`:  Account-owner information is not available.`TRANSACTIONS_UNAVAILABLE`: Transactions information associated with Credit and Depository accounts are unavailable.`USER_FRAUD_ALERT`: The user has placed a fraud alert on their Plaid Check consumer report due to suspected fraud. Please note that when a fraud alert is in place, the recipient of the consumer report has an obligation to verify the consumer&apos;s identity.`ITEMS_OMITTED`: An Item was left out of the report because it had an error, expired consent or no shared accounts when the report was created. The `cause` contains the Item&apos;s `item_id` and its error. Send the user through Link update mode to repair the Item, then refresh the report. Returned only by `/cra/report/get`, and not for `PLAID_NETWORK` reports.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum CheckReportWarningCode
     {
@@ -18,6 +18,10 @@ namespace Soenneker.Plaid.OpenApiClient.Models
         [EnumMember(Value = "USER_FRAUD_ALERT")]
         #pragma warning disable CS1591
         UserFraudAlert,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "ITEMS_OMITTED")]
+        #pragma warning disable CS1591
+        ItemsOmitted,
         #pragma warning restore CS1591
     }
 }

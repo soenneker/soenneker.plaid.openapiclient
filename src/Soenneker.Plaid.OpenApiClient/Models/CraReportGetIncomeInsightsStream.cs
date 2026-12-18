@@ -31,6 +31,8 @@ namespace Soenneker.Plaid.OpenApiClient.Models
             else if (parseNode.GetChildNode("insights") is { } nullNodeInsights && nullNodeInsights.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Insights = null;
             if (parseNode.GetChildNode("start_date") is null) { _explicitNullValueStartDate = default!; _explicitNullProperties?.Remove("start_date"); }
             else if (parseNode.GetChildNode("start_date") is { } nullNodeStartDate && nullNodeStartDate.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) StartDate = null;
+            if (parseNode.GetChildNode("transaction_count") is null) { _explicitNullValueTransactionCount = default!; _explicitNullProperties?.Remove("transaction_count"); }
+            else if (parseNode.GetChildNode("transaction_count") is { } nullNodeTransactionCount && nullNodeTransactionCount.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) TransactionCount = null;
             if (parseNode.GetChildNode("transactions") is null) { _explicitNullValueTransactions = default!; _explicitNullProperties?.Remove("transactions"); }
             else if (parseNode.GetChildNode("transactions") is { } nullNodeTransactions && nullNodeTransactions.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Transactions = null;
         }
@@ -83,6 +85,9 @@ namespace Soenneker.Plaid.OpenApiClient.Models
         /// <summary>Minimum of all dates within the specific income stream. The date will be returned in an ISO 8601 format (YYYY-MM-DD). May be `null` if the producer could not compute a date range.</summary>
         public Date? StartDate { get => _explicitNullValueStartDate; set { _explicitNullValueStartDate = value; AdditionalData?.Remove("start_date"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("start_date"); else _explicitNullProperties?.Remove("start_date"); } }
         private Date? _explicitNullValueStartDate = default!;
+        /// <summary>The number of transactions that make up this income stream over the report&apos;s requested lookback window (`days_requested`). Unlike `transactions`, this is populated for every `scope`.</summary>
+        public int? TransactionCount { get => _explicitNullValueTransactionCount; set { _explicitNullValueTransactionCount = value; AdditionalData?.Remove("transaction_count"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("transaction_count"); else _explicitNullProperties?.Remove("transaction_count"); } }
+        private int? _explicitNullValueTransactionCount = default!;
         /// <summary>The transactions data for the income stream ordered by ascending date. Only populated when `scope` is `CLIENT_USER`; empty for any other scope.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -116,7 +121,7 @@ namespace Soenneker.Plaid.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(7)
+            return new Dictionary<string, Action<IParseNode>>(8)
             {
                 { "description", n => { Description = n.GetStringValue(); } },
                 { "end_date", n => { EndDate = n.GetDateValue(); } },
@@ -124,6 +129,7 @@ namespace Soenneker.Plaid.OpenApiClient.Models
                 { "income_stream_id", n => { IncomeStreamId = n.GetStringValue(); } },
                 { "insights", n => { Insights = n.GetObjectValue<global::Soenneker.Plaid.OpenApiClient.Models.CraIncomeStreamInsights>(global::Soenneker.Plaid.OpenApiClient.Models.CraIncomeStreamInsights.CreateFromDiscriminatorValue); } },
                 { "start_date", n => { StartDate = n.GetDateValue(); } },
+                { "transaction_count", n => { TransactionCount = n.GetIntValue(); } },
                 { "transactions", n => { Transactions = n.GetCollectionOfObjectValues<global::Soenneker.Plaid.OpenApiClient.Models.CraIncomeTransaction>(global::Soenneker.Plaid.OpenApiClient.Models.CraIncomeTransaction.CreateFromDiscriminatorValue)?.AsList(); } },
             };
         }
@@ -140,6 +146,7 @@ namespace Soenneker.Plaid.OpenApiClient.Models
             writer.WriteStringValue("income_stream_id", IncomeStreamId);
             writer.WriteObjectValue<global::Soenneker.Plaid.OpenApiClient.Models.CraIncomeStreamInsights>("insights", Insights);
             writer.WriteDateValue("start_date", StartDate);
+            writer.WriteIntValue("transaction_count", TransactionCount);
             writer.WriteCollectionOfObjectValues<global::Soenneker.Plaid.OpenApiClient.Models.CraIncomeTransaction>("transactions", Transactions);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);

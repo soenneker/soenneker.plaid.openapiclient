@@ -3,13 +3,13 @@ using System.Runtime.Serialization;
 using System;
 namespace Soenneker.Plaid.OpenApiClient.Models
 {
-    /// <summary>The Qualify product discriminator.</summary>
+    /// <summary>The party responsible for planned maintenance. Always `DATA_PARTNER`.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    public enum CraQualifyProductConfigProduct
+    public enum SupportApiPlannedMaintenanceAttribution
     {
-        [EnumMember(Value = "cra_qualify")]
+        [EnumMember(Value = "DATA_PARTNER")]
         #pragma warning disable CS1591
-        CraQualify,
+        DataPartner,
         #pragma warning restore CS1591
     }
 }

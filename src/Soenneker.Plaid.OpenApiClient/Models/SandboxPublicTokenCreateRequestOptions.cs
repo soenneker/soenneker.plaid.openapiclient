@@ -18,6 +18,8 @@ namespace Soenneker.Plaid.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
+            if (parseNode.GetChildNode("additional_consented_products") is null) { _explicitNullValueAdditionalConsentedProducts = default!; _explicitNullProperties?.Remove("additional_consented_products"); }
+            else if (parseNode.GetChildNode("additional_consented_products") is { } nullNodeAdditionalConsentedProducts && nullNodeAdditionalConsentedProducts.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AdditionalConsentedProducts = null;
             if (parseNode.GetChildNode("income_verification") is null) { _explicitNullValueIncomeVerification = default!; _explicitNullProperties?.Remove("income_verification"); }
             else if (parseNode.GetChildNode("income_verification") is { } nullNodeIncomeVerification && nullNodeIncomeVerification.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) IncomeVerification = null;
             if (parseNode.GetChildNode("override_password") is null) { _explicitNullValueOverridePassword = default!; _explicitNullProperties?.Remove("override_password"); }
@@ -32,6 +34,16 @@ namespace Soenneker.Plaid.OpenApiClient.Models
             else if (parseNode.GetChildNode("webhook") is { } nullNodeWebhook && nullNodeWebhook.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Webhook = null;
         }
 
+        /// <summary>Additional Plaid products the Item consents to, matching [`additional_consented_products`](https://plaid.com/docs/api/link/#link-token-create-request-additional-consented-products) on `/link/token/create`. If you omit this field, the Item gets the consent a Link session with the same `initial_products` would give, so calling another product&apos;s endpoint later can return `ADDITIONAL_CONSENT_REQUIRED`, as it would for an Item created through Link.Applies only when Link would show Data Transparency Messaging for the session.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Soenneker.Plaid.OpenApiClient.Models.Products?>? AdditionalConsentedProducts { get => _explicitNullValueAdditionalConsentedProducts; set { _explicitNullValueAdditionalConsentedProducts = value; AdditionalData?.Remove("additional_consented_products"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("additional_consented_products"); else _explicitNullProperties?.Remove("additional_consented_products"); } }
+        private List<global::Soenneker.Plaid.OpenApiClient.Models.Products?>? _explicitNullValueAdditionalConsentedProducts = default!;
+#nullable restore
+#else
+        public List<global::Soenneker.Plaid.OpenApiClient.Models.Products?> AdditionalConsentedProducts { get => _explicitNullValueAdditionalConsentedProducts; set { _explicitNullValueAdditionalConsentedProducts = value; AdditionalData?.Remove("additional_consented_products"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("additional_consented_products"); else _explicitNullProperties?.Remove("additional_consented_products"); } }
+        private List<global::Soenneker.Plaid.OpenApiClient.Models.Products?> _explicitNullValueAdditionalConsentedProducts = default!;
+#endif
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>A set of parameters for income verification options. This field is required if `income_verification` is included in the `initial_products` array.</summary>
@@ -119,8 +131,9 @@ namespace Soenneker.Plaid.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(6)
+            return new Dictionary<string, Action<IParseNode>>(7)
             {
+                { "additional_consented_products", n => { AdditionalConsentedProducts = n.GetCollectionOfEnumValues<global::Soenneker.Plaid.OpenApiClient.Models.Products>()?.AsList(); } },
                 { "income_verification", n => { IncomeVerification = n.GetObjectValue<global::Soenneker.Plaid.OpenApiClient.Models.SandboxPublicTokenCreateRequestOptionsIncomeVerification>(global::Soenneker.Plaid.OpenApiClient.Models.SandboxPublicTokenCreateRequestOptionsIncomeVerification.CreateFromDiscriminatorValue); } },
                 { "override_password", n => { OverridePassword = n.GetStringValue(); } },
                 { "override_username", n => { OverrideUsername = n.GetStringValue(); } },
@@ -136,6 +149,7 @@ namespace Soenneker.Plaid.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteCollectionOfEnumValues<global::Soenneker.Plaid.OpenApiClient.Models.Products>("additional_consented_products", AdditionalConsentedProducts);
             writer.WriteObjectValue<global::Soenneker.Plaid.OpenApiClient.Models.SandboxPublicTokenCreateRequestOptionsIncomeVerification>("income_verification", IncomeVerification);
             writer.WriteStringValue("override_password", OverridePassword);
             writer.WriteStringValue("override_username", OverrideUsername);

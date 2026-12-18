@@ -11,5 +11,9 @@ namespace Soenneker.Plaid.OpenApiClient.Models
         #pragma warning disable CS1591
         Webhook,
         #pragma warning restore CS1591
+        [EnumMember(Value = "days_requested")]
+        #pragma warning disable CS1591
+        DaysRequested,
+        #pragma warning restore CS1591
     }
 }

@@ -8,10 +8,10 @@ using System;
 namespace Soenneker.Plaid.OpenApiClient.Models
 {
     /// <summary>
-    /// The Qualify product at a given version. Qualify accepts no additional configuration today.
+    /// Requests the given version of the Home Lending Insights product. Home Lending Insights accepts no additional configuration today.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    public partial class CraSubscriptionProductConfigCraQualifyProductConfig : global::Soenneker.Plaid.OpenApiClient.Models.CraSubscriptionProductConfig, IParsable
+    public partial class CraReportProductCraReportCreateHomeLendingInsightsProductConfig : global::Soenneker.Plaid.OpenApiClient.Models.CraReportProduct, IParsable
     {
         // Track explicitly assigned nulls separately from absent properties.
         private global::System.Collections.Generic.HashSet<string> _explicitNullProperties = null!;
@@ -36,12 +36,12 @@ namespace Soenneker.Plaid.OpenApiClient.Models
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Soenneker.Plaid.OpenApiClient.Models.CraSubscriptionProductConfigCraQualifyProductConfig"/></returns>
+        /// <returns>A <see cref="global::Soenneker.Plaid.OpenApiClient.Models.CraReportProductCraReportCreateHomeLendingInsightsProductConfig"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static new global::Soenneker.Plaid.OpenApiClient.Models.CraSubscriptionProductConfigCraQualifyProductConfig CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static new global::Soenneker.Plaid.OpenApiClient.Models.CraReportProductCraReportCreateHomeLendingInsightsProductConfig CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Plaid.OpenApiClient.Models.CraSubscriptionProductConfigCraQualifyProductConfig(), parseNode);
+            return global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Plaid.OpenApiClient.Models.CraReportProductCraReportCreateHomeLendingInsightsProductConfig(), parseNode);
         }
         /// <summary>
         /// The deserialization information for the current model

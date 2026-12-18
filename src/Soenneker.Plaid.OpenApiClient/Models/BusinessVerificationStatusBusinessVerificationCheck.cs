@@ -3,10 +3,14 @@ using System.Runtime.Serialization;
 using System;
 namespace Soenneker.Plaid.OpenApiClient.Models
 {
-    /// <summary>Status of the business identity verification check</summary>
+    /// <summary>Status of the business identity verification check. The overall verification can fail even when this check reports `success`.`waiting_for_prerequisite`: The check is waiting for an earlier step of the verification to finish.`active`: The check is running and has neither failed nor passed.`success`: The check has completed and passed.`failed`: The check has completed and failed.`not_applicable`: The check doesn&apos;t apply to this verification, such as for a sole proprietor.`manually_approved`: The check&apos;s result was overridden to pass by a reviewer.`manually_rejected`: The check&apos;s result was overridden to fail by a reviewer.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum BusinessVerificationStatusBusinessVerificationCheck
     {
+        [EnumMember(Value = "waiting_for_prerequisite")]
+        #pragma warning disable CS1591
+        WaitingForPrerequisite,
+        #pragma warning restore CS1591
         [EnumMember(Value = "active")]
         #pragma warning disable CS1591
         Active,
@@ -18,6 +22,18 @@ namespace Soenneker.Plaid.OpenApiClient.Models
         [EnumMember(Value = "failed")]
         #pragma warning disable CS1591
         Failed,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "not_applicable")]
+        #pragma warning disable CS1591
+        NotApplicable,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "manually_approved")]
+        #pragma warning disable CS1591
+        ManuallyApproved,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "manually_rejected")]
+        #pragma warning disable CS1591
+        ManuallyRejected,
         #pragma warning restore CS1591
     }
 }

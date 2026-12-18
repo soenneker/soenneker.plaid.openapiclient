@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.Plaid.OpenApiClient.Models
 {
     /// <summary>
-    /// Results from the business identity verification check, which matches the submitted business information against data provider records. `officers` is one result for all submitted officers, as reported by the data provider. `registered_agent` compares the submitted officer names against the business&apos;s registered agent. Both are `no_input` when no officers were submitted.
+    /// Results of matching submitted business information against provider records. `officers` returns a single match summary for all submitted officer names; `registered_agent` matches those names against the business&apos;s registered-agent records. Both are `no_input` when officer names were omitted. These name matches do not establish individual identity or beneficial ownership. Returned from creation. Until the check finishes (`status` is `waiting_for_prerequisite` or `active`), and for a sole proprietor, where the check doesn&apos;t apply (`status` is `not_applicable`), it has a `null` score, `no_data` match summaries, and `business_details` with `null` values and empty lists. When website analysis or industry classification ran without a business search match, this check has `status: failed` with the same empty results, alongside the website analysis and industry classification results.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class BusinessVerificationCheck : IAdditionalDataHolder, IParsable
@@ -34,13 +34,11 @@ namespace Soenneker.Plaid.OpenApiClient.Models
             else if (parseNode.GetChildNode("status") is { } nullNodeStatus && nullNodeStatus.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Status = null;
             if (parseNode.GetChildNode("tin") is null) { _explicitNullValueTin = default!; _explicitNullProperties?.Remove("tin"); }
             else if (parseNode.GetChildNode("tin") is { } nullNodeTin && nullNodeTin.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Tin = null;
-            if (parseNode.GetChildNode("website") is null) { _explicitNullValueWebsite = default!; _explicitNullProperties?.Remove("website"); }
-            else if (parseNode.GetChildNode("website") is { } nullNodeWebsite && nullNodeWebsite.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Website = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>How the submitted address matched data provider records, and how the provider validated it.</summary>
+        /// <summary>How the submitted address matched data provider records, and how the provider validated it. `summary` describes matching the submitted address to business records. `validation` describes standardization and validation against postal records.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Plaid.OpenApiClient.Models.BusinessAddressMatch? Address { get => _explicitNullValueAddress; set { _explicitNullValueAddress = value; AdditionalData?.Remove("address"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("address"); else _explicitNullProperties?.Remove("address"); } }
@@ -50,7 +48,7 @@ namespace Soenneker.Plaid.OpenApiClient.Models
         public global::Soenneker.Plaid.OpenApiClient.Models.BusinessAddressMatch Address { get => _explicitNullValueAddress; set { _explicitNullValueAddress = value; AdditionalData?.Remove("address"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("address"); else _explicitNullProperties?.Remove("address"); } }
         private global::Soenneker.Plaid.OpenApiClient.Models.BusinessAddressMatch _explicitNullValueAddress = default!;
 #endif
-        /// <summary>The business the data provider matched, and the records it holds for it. When there is no business search result, for example when only industry classification ran, every scalar is `null` and every list is empty. `incorporation_date` is the date the business was incorporated, or `null` when not available.</summary>
+        /// <summary>The business the data provider matched, and the records it holds for it. When there is no business search result, for example when only industry classification or website analysis ran, every scalar is `null` and every list is empty, while `industry` and `website_analysis` still report their results. `incorporation_date` is the date the business was incorporated, or `null` when not available.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Plaid.OpenApiClient.Models.BusinessDetails? BusinessDetails { get => _explicitNullValueBusinessDetails; set { _explicitNullValueBusinessDetails = value; AdditionalData?.Remove("business_details"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("business_details"); else _explicitNullProperties?.Remove("business_details"); } }
@@ -90,13 +88,13 @@ namespace Soenneker.Plaid.OpenApiClient.Models
         public global::Soenneker.Plaid.OpenApiClient.Models.BusinessFieldMatchSummary RegisteredAgent { get => _explicitNullValueRegisteredAgent; set { _explicitNullValueRegisteredAgent = value; AdditionalData?.Remove("registered_agent"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("registered_agent"); else _explicitNullProperties?.Remove("registered_agent"); } }
         private global::Soenneker.Plaid.OpenApiClient.Models.BusinessFieldMatchSummary _explicitNullValueRegisteredAgent = default!;
 #endif
-        /// <summary>A score from 0 to 100 indicating confidence in the business identity assessment. `null` when no score is available, including when industry classification succeeds without a business search result.</summary>
+        /// <summary>Business identity confidence from 0 to 100. Higher scores indicate stronger evidence that the business information could be found and verified against external records. Interpret the score with the check status and field-level results; it is not a percentage probability or confirmation that every field matched. `null` means unavailable, not zero, including until the check finishes, when it doesn&apos;t apply, and when industry classification succeeds without a business search result.</summary>
         public int? Score { get => _explicitNullValueScore; set { _explicitNullValueScore = value; AdditionalData?.Remove("score"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("score"); else _explicitNullProperties?.Remove("score"); } }
         private int? _explicitNullValueScore = default!;
-        /// <summary>Status of the business identity verification check</summary>
+        /// <summary>Status of the business identity verification check. The overall verification can fail even when this check reports `success`.`waiting_for_prerequisite`: The check is waiting for an earlier step of the verification to finish.`active`: The check is running and has neither failed nor passed.`success`: The check has completed and passed.`failed`: The check has completed and failed.`not_applicable`: The check doesn&apos;t apply to this verification, such as for a sole proprietor.`manually_approved`: The check&apos;s result was overridden to pass by a reviewer.`manually_rejected`: The check&apos;s result was overridden to fail by a reviewer.</summary>
         public global::Soenneker.Plaid.OpenApiClient.Models.BusinessVerificationStatusBusinessVerificationCheck? Status { get => _explicitNullValueStatus; set { _explicitNullValueStatus = value; AdditionalData?.Remove("status"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("status"); else _explicitNullProperties?.Remove("status"); } }
         private global::Soenneker.Plaid.OpenApiClient.Models.BusinessVerificationStatusBusinessVerificationCheck? _explicitNullValueStatus = default!;
-        /// <summary>How the submitted TIN matched IRS records.</summary>
+        /// <summary>How the submitted business name and Taxpayer Identification Number (TIN) matched IRS records.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Plaid.OpenApiClient.Models.BusinessTinMatch? Tin { get => _explicitNullValueTin; set { _explicitNullValueTin = value; AdditionalData?.Remove("tin"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("tin"); else _explicitNullProperties?.Remove("tin"); } }
@@ -105,16 +103,6 @@ namespace Soenneker.Plaid.OpenApiClient.Models
 #else
         public global::Soenneker.Plaid.OpenApiClient.Models.BusinessTinMatch Tin { get => _explicitNullValueTin; set { _explicitNullValueTin = value; AdditionalData?.Remove("tin"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("tin"); else _explicitNullProperties?.Remove("tin"); } }
         private global::Soenneker.Plaid.OpenApiClient.Models.BusinessTinMatch _explicitNullValueTin = default!;
-#endif
-        /// <summary>Summary of how a specific business field matched against data provider results</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public global::Soenneker.Plaid.OpenApiClient.Models.BusinessFieldMatchSummary? Website { get => _explicitNullValueWebsite; set { _explicitNullValueWebsite = value; AdditionalData?.Remove("website"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("website"); else _explicitNullProperties?.Remove("website"); } }
-        private global::Soenneker.Plaid.OpenApiClient.Models.BusinessFieldMatchSummary? _explicitNullValueWebsite = default!;
-#nullable restore
-#else
-        public global::Soenneker.Plaid.OpenApiClient.Models.BusinessFieldMatchSummary Website { get => _explicitNullValueWebsite; set { _explicitNullValueWebsite = value; AdditionalData?.Remove("website"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("website"); else _explicitNullProperties?.Remove("website"); } }
-        private global::Soenneker.Plaid.OpenApiClient.Models.BusinessFieldMatchSummary _explicitNullValueWebsite = default!;
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Plaid.OpenApiClient.Models.BusinessVerificationCheck"/> and sets the default values.
@@ -141,7 +129,7 @@ namespace Soenneker.Plaid.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(9)
+            return new Dictionary<string, Action<IParseNode>>(8)
             {
                 { "address", n => { Address = n.GetObjectValue<global::Soenneker.Plaid.OpenApiClient.Models.BusinessAddressMatch>(global::Soenneker.Plaid.OpenApiClient.Models.BusinessAddressMatch.CreateFromDiscriminatorValue); } },
                 { "business_details", n => { BusinessDetails = n.GetObjectValue<global::Soenneker.Plaid.OpenApiClient.Models.BusinessDetails>(global::Soenneker.Plaid.OpenApiClient.Models.BusinessDetails.CreateFromDiscriminatorValue); } },
@@ -151,7 +139,6 @@ namespace Soenneker.Plaid.OpenApiClient.Models
                 { "score", n => { Score = n.GetIntValue(); } },
                 { "status", n => { var parsed = n.GetEnumValue<global::Soenneker.Plaid.OpenApiClient.Models.BusinessVerificationStatusBusinessVerificationCheck>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueStatus = default; _explicitNullProperties?.Remove("status"); AdditionalData["status"] = unknown; } else { Status = parsed; AdditionalData.Remove("status"); } } },
                 { "tin", n => { Tin = n.GetObjectValue<global::Soenneker.Plaid.OpenApiClient.Models.BusinessTinMatch>(global::Soenneker.Plaid.OpenApiClient.Models.BusinessTinMatch.CreateFromDiscriminatorValue); } },
-                { "website", n => { Website = n.GetObjectValue<global::Soenneker.Plaid.OpenApiClient.Models.BusinessFieldMatchSummary>(global::Soenneker.Plaid.OpenApiClient.Models.BusinessFieldMatchSummary.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -169,7 +156,6 @@ namespace Soenneker.Plaid.OpenApiClient.Models
             writer.WriteIntValue("score", Score);
             writer.WriteEnumValue<global::Soenneker.Plaid.OpenApiClient.Models.BusinessVerificationStatusBusinessVerificationCheck>("status", Status);
             writer.WriteObjectValue<global::Soenneker.Plaid.OpenApiClient.Models.BusinessTinMatch>("tin", Tin);
-            writer.WriteObjectValue<global::Soenneker.Plaid.OpenApiClient.Models.BusinessFieldMatchSummary>("website", Website);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

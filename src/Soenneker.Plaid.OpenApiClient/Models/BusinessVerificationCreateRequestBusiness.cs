@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.Plaid.OpenApiClient.Models
 {
     /// <summary>
-    /// Business information provided in the verification request
+    /// Business information provided in the verification request. Provide the business name and a complete US address, including a valid state or region and five-digit ZIP code. Also provide any of `tin`, `email_address`, `phone_number`, and `website` that the template marks as required. If a required field is missing, the request returns HTTP 400.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class BusinessVerificationCreateRequestBusiness : IAdditionalDataHolder, IParsable
@@ -78,7 +78,7 @@ namespace Soenneker.Plaid.OpenApiClient.Models
         public string Name { get => _explicitNullValueName; set { _explicitNullValueName = value; AdditionalData?.Remove("name"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("name"); else _explicitNullProperties?.Remove("name"); } }
         private string _explicitNullValueName = default!;
 #endif
-        /// <summary>Officers of the business, used to check that the people listed match public records. At most 10.</summary>
+        /// <summary>Officers of the business, used to match the submitted names against officer and registered-agent records for the business. Submit at most 10 officers. A single summary is returned for all submitted officer names; individual-officer match results are not returned.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Soenneker.Plaid.OpenApiClient.Models.BusinessOfficer>? Officers { get => _explicitNullValueOfficers; set { _explicitNullValueOfficers = value; AdditionalData?.Remove("officers"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("officers"); else _explicitNullProperties?.Remove("officers"); } }
@@ -98,7 +98,7 @@ namespace Soenneker.Plaid.OpenApiClient.Models
         public string PhoneNumber { get => _explicitNullValuePhoneNumber; set { _explicitNullValuePhoneNumber = value; AdditionalData?.Remove("phone_number"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("phone_number"); else _explicitNullProperties?.Remove("phone_number"); } }
         private string _explicitNullValuePhoneNumber = default!;
 #endif
-        /// <summary>The business&apos;s Taxpayer Identification Number (TIN), such as an Employer Identification Number (EIN), as 9 digits. An EIN may include a dash after the first two digits, such as `12-3456789`.</summary>
+        /// <summary>The business&apos;s Taxpayer Identification Number (TIN), used with the business name to check IRS records. Provide 9 digits. An Employer Identification Number (EIN) may include a dash after the first two digits, such as `12-3456789`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Tin { get => _explicitNullValueTin; set { _explicitNullValueTin = value; AdditionalData?.Remove("tin"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("tin"); else _explicitNullProperties?.Remove("tin"); } }

@@ -20,6 +20,8 @@ namespace Soenneker.Plaid.OpenApiClient.Models
         {
             if (parseNode.GetChildNode("client_id") is null) { _explicitNullValueClientId = default!; _explicitNullProperties?.Remove("client_id"); }
             else if (parseNode.GetChildNode("client_id") is { } nullNodeClientId && nullNodeClientId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ClientId = null;
+            if (parseNode.GetChildNode("days_requested") is null) { _explicitNullValueDaysRequested = default!; _explicitNullProperties?.Remove("days_requested"); }
+            else if (parseNode.GetChildNode("days_requested") is { } nullNodeDaysRequested && nullNodeDaysRequested.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DaysRequested = null;
             if (parseNode.GetChildNode("products") is null) { _explicitNullValueProducts = default!; _explicitNullProperties?.Remove("products"); }
             else if (parseNode.GetChildNode("products") is { } nullNodeProducts && nullNodeProducts.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Products = null;
             if (parseNode.GetChildNode("reset_fields") is null) { _explicitNullValueResetFields = default!; _explicitNullProperties?.Remove("reset_fields"); }
@@ -44,15 +46,18 @@ namespace Soenneker.Plaid.OpenApiClient.Models
         public string ClientId { get => _explicitNullValueClientId; set { _explicitNullValueClientId = value; AdditionalData?.Remove("client_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("client_id"); else _explicitNullProperties?.Remove("client_id"); } }
         private string _explicitNullValueClientId = default!;
 #endif
-        /// <summary>The products included in this subscription. If provided, this replaces the subscription&apos;s entire product list.</summary>
+        /// <summary>The number of days of history to include in each report the subscription generates. Maximum is 731. If a value lower than 180 is provided, a minimum of 180 days of history will be requested. Resetting it restores the default of 184. Only supported for subscriptions with a `cadence`; must be null or omitted otherwise.</summary>
+        public int? DaysRequested { get => _explicitNullValueDaysRequested; set { _explicitNullValueDaysRequested = value; AdditionalData?.Remove("days_requested"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("days_requested"); else _explicitNullProperties?.Remove("days_requested"); } }
+        private int? _explicitNullValueDaysRequested = default!;
+        /// <summary>The products included in this subscription. If provided, this replaces the subscription&apos;s entire product list. `options` are not supported for `cra_base_report` on servicing subscriptions.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::Soenneker.Plaid.OpenApiClient.Models.CraSubscriptionProductConfig>? Products { get => _explicitNullValueProducts; set { _explicitNullValueProducts = value; AdditionalData?.Remove("products"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("products"); else _explicitNullProperties?.Remove("products"); } }
-        private List<global::Soenneker.Plaid.OpenApiClient.Models.CraSubscriptionProductConfig>? _explicitNullValueProducts = default!;
+        public List<global::Soenneker.Plaid.OpenApiClient.Models.CraReportProduct>? Products { get => _explicitNullValueProducts; set { _explicitNullValueProducts = value; AdditionalData?.Remove("products"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("products"); else _explicitNullProperties?.Remove("products"); } }
+        private List<global::Soenneker.Plaid.OpenApiClient.Models.CraReportProduct>? _explicitNullValueProducts = default!;
 #nullable restore
 #else
-        public List<global::Soenneker.Plaid.OpenApiClient.Models.CraSubscriptionProductConfig> Products { get => _explicitNullValueProducts; set { _explicitNullValueProducts = value; AdditionalData?.Remove("products"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("products"); else _explicitNullProperties?.Remove("products"); } }
-        private List<global::Soenneker.Plaid.OpenApiClient.Models.CraSubscriptionProductConfig> _explicitNullValueProducts = default!;
+        public List<global::Soenneker.Plaid.OpenApiClient.Models.CraReportProduct> Products { get => _explicitNullValueProducts; set { _explicitNullValueProducts = value; AdditionalData?.Remove("products"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("products"); else _explicitNullProperties?.Remove("products"); } }
+        private List<global::Soenneker.Plaid.OpenApiClient.Models.CraReportProduct> _explicitNullValueProducts = default!;
 #endif
         /// <summary>A list of fields to reset back to their default value. Fields named here take precedence over any value provided for the same field elsewhere in the request.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -117,10 +122,11 @@ namespace Soenneker.Plaid.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(6)
+            return new Dictionary<string, Action<IParseNode>>(7)
             {
                 { "client_id", n => { ClientId = n.GetStringValue(); } },
-                { "products", n => { Products = n.GetCollectionOfObjectValues<global::Soenneker.Plaid.OpenApiClient.Models.CraSubscriptionProductConfig>(global::Soenneker.Plaid.OpenApiClient.Models.CraSubscriptionProductConfig.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "days_requested", n => { DaysRequested = n.GetIntValue(); } },
+                { "products", n => { Products = n.GetCollectionOfObjectValues<global::Soenneker.Plaid.OpenApiClient.Models.CraReportProduct>(global::Soenneker.Plaid.OpenApiClient.Models.CraReportProduct.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "reset_fields", n => { ResetFields = n.GetCollectionOfEnumValues<global::Soenneker.Plaid.OpenApiClient.Models.CraServicingSubscriptionUpdateRequestResettableField>()?.AsList(); } },
                 { "secret", n => { Secret = n.GetStringValue(); } },
                 { "subscription_id", n => { SubscriptionId = n.GetStringValue(); } },
@@ -135,7 +141,8 @@ namespace Soenneker.Plaid.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("client_id", ClientId);
-            writer.WriteCollectionOfObjectValues<global::Soenneker.Plaid.OpenApiClient.Models.CraSubscriptionProductConfig>("products", Products);
+            writer.WriteIntValue("days_requested", DaysRequested);
+            writer.WriteCollectionOfObjectValues<global::Soenneker.Plaid.OpenApiClient.Models.CraReportProduct>("products", Products);
             writer.WriteCollectionOfEnumValues<global::Soenneker.Plaid.OpenApiClient.Models.CraServicingSubscriptionUpdateRequestResettableField>("reset_fields", ResetFields);
             writer.WriteStringValue("secret", Secret);
             writer.WriteStringValue("subscription_id", SubscriptionId);

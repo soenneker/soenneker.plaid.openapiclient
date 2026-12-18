@@ -34,7 +34,7 @@ namespace Soenneker.Plaid.OpenApiClient.Beta.Cash_advance.Income_insights.V1.Get
         {
         }
         /// <summary>
-        /// The `/beta/cash_advance/income_insights/v1/get` endpoint returns a user&apos;s top income streams across all of the user&apos;s active Items, ranked by historical net monthly income and capped at three, along with the next payment date and amount of the highest-ranked stream.Only USD income streams are returned. If some, but not all, of the user&apos;s Items could not be evaluated, the response is based on the remaining Items.
+        /// The `/beta/cash_advance/income_insights/v1/get` endpoint returns a user&apos;s top income streams across the user&apos;s 10 most recently added active Items, ranked by historical net monthly income and capped at three, along with the next payment date and amount of the highest-ranked stream. Only income streams in USD are included.Only USD income streams are returned. If some, but not all, of the user&apos;s Items could not be evaluated, the response is based on the remaining Items.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Plaid.OpenApiClient.Models.BetaCashAdvanceIncomeInsightsV1GetResponse"/></returns>
         /// <param name="body">BetaCashAdvanceIncomeInsightsV1GetRequest defines the request schema for `/beta/cash_advance/income_insights/v1/get`</param>
@@ -59,7 +59,7 @@ namespace Soenneker.Plaid.OpenApiClient.Beta.Cash_advance.Income_insights.V1.Get
             return await RequestAdapter.SendAsync<global::Soenneker.Plaid.OpenApiClient.Models.BetaCashAdvanceIncomeInsightsV1GetResponse>(requestInfo, global::Soenneker.Plaid.OpenApiClient.Models.BetaCashAdvanceIncomeInsightsV1GetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// The `/beta/cash_advance/income_insights/v1/get` endpoint returns a user&apos;s top income streams across all of the user&apos;s active Items, ranked by historical net monthly income and capped at three, along with the next payment date and amount of the highest-ranked stream.Only USD income streams are returned. If some, but not all, of the user&apos;s Items could not be evaluated, the response is based on the remaining Items.
+        /// The `/beta/cash_advance/income_insights/v1/get` endpoint returns a user&apos;s top income streams across the user&apos;s 10 most recently added active Items, ranked by historical net monthly income and capped at three, along with the next payment date and amount of the highest-ranked stream. Only income streams in USD are included.Only USD income streams are returned. If some, but not all, of the user&apos;s Items could not be evaluated, the response is based on the remaining Items.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">BetaCashAdvanceIncomeInsightsV1GetRequest defines the request schema for `/beta/cash_advance/income_insights/v1/get`</param>

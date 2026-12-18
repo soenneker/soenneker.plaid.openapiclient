@@ -36,7 +36,7 @@ namespace Soenneker.Plaid.OpenApiClient.Models
         public string LinkSessionId { get => _explicitNullValueLinkSessionId; set { _explicitNullValueLinkSessionId = value; AdditionalData?.Remove("link_session_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("link_session_id"); else _explicitNullProperties?.Remove("link_session_id"); } }
         private string _explicitNullValueLinkSessionId = default!;
 #endif
-        /// <summary>Controls whether transaction extraction must be complete before scoring. If `false` (default), returns a score whether or not transaction extraction is complete, as long as the link session is finished; if data has been extracted it will still be included in the score computation. If `true`, returns HTTP 400 with `error_type` = `INVALID_REQUEST` and `error_code` = `FAILED_PRECONDITION` if extraction is still in progress; once data is ready a score will be returned normally.</summary>
+        /// <summary>Deprecated. For Trust Index Link session models, Plaid ignores this field.</summary>
         public bool? RequireExtractedData { get => _explicitNullValueRequireExtractedData; set { _explicitNullValueRequireExtractedData = value; AdditionalData?.Remove("require_extracted_data"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("require_extracted_data"); else _explicitNullProperties?.Remove("require_extracted_data"); } }
         private bool? _explicitNullValueRequireExtractedData = default!;
         /// <summary>

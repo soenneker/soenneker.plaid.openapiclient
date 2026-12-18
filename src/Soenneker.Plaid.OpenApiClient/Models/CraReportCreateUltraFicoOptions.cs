@@ -38,7 +38,7 @@ namespace Soenneker.Plaid.OpenApiClient.Models
         public string FicoLenderId { get => _explicitNullValueFicoLenderId; set { _explicitNullValueFicoLenderId = value; AdditionalData?.Remove("fico_lender_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("fico_lender_id"); else _explicitNullProperties?.Remove("fico_lender_id"); } }
         private string _explicitNullValueFicoLenderId = default!;
 #endif
-        /// <summary>Client-generated identifier for the application across FICO systems.</summary>
+        /// <summary>Client-generated identifier for the application across FICO systems. Maximum length is 40 bytes.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? LenderApplicationId { get => _explicitNullValueLenderApplicationId; set { _explicitNullValueLenderApplicationId = value; AdditionalData?.Remove("lender_application_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("lender_application_id"); else _explicitNullProperties?.Remove("lender_application_id"); } }

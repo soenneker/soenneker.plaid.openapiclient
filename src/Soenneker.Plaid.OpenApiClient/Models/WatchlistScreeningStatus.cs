@@ -19,5 +19,9 @@ namespace Soenneker.Plaid.OpenApiClient.Models
         #pragma warning disable CS1591
         Cleared,
         #pragma warning restore CS1591
+        [EnumMember(Value = "processing")]
+        #pragma warning disable CS1591
+        Processing,
+        #pragma warning restore CS1591
     }
 }

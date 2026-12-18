@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.Plaid.OpenApiClient.Models
 {
     /// <summary>
-    /// The optional checks requested for this business verification.
+    /// The optional checks selected by the template applied to this business verification. Use these values with the verification and check statuses to interpret result availability.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class BusinessVerificationRequestedChecks : IAdditionalDataHolder, IParsable

@@ -16,6 +16,7 @@ namespace Soenneker.Plaid.OpenApiClient.Processor.Stripe.Bank_account_token
     public partial class Bank_account_tokenRequestBuilder : BaseRequestBuilder
     {
         /// <summary>The create property</summary>
+        [Obsolete("")]
         public global::Soenneker.Plaid.OpenApiClient.Processor.Stripe.Bank_account_token.Create.CreateRequestBuilder Create
         {
             get => new global::Soenneker.Plaid.OpenApiClient.Processor.Stripe.Bank_account_token.Create.CreateRequestBuilder(PathParameters, RequestAdapter);

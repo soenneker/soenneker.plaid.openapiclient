@@ -40,7 +40,7 @@ namespace Soenneker.Plaid.OpenApiClient.Models
         public string ConfidenceLevel { get => _explicitNullValueConfidenceLevel; set { _explicitNullValueConfidenceLevel = value; AdditionalData?.Remove("confidence_level"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("confidence_level"); else _explicitNullProperties?.Remove("confidence_level"); } }
         private string _explicitNullValueConfidenceLevel = default!;
 #endif
-        /// <summary>A granular category conveying the transaction&apos;s intent. This field can also be used as a unique identifier for the category.</summary>
+        /// <summary>A granular category conveying the transaction&apos;s intent. This field can also be used as a unique identifier for the category. Can be `null` when no category is available.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Detailed { get => _explicitNullValueDetailed; set { _explicitNullValueDetailed = value; AdditionalData?.Remove("detailed"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("detailed"); else _explicitNullProperties?.Remove("detailed"); } }
@@ -50,7 +50,7 @@ namespace Soenneker.Plaid.OpenApiClient.Models
         public string Detailed { get => _explicitNullValueDetailed; set { _explicitNullValueDetailed = value; AdditionalData?.Remove("detailed"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("detailed"); else _explicitNullProperties?.Remove("detailed"); } }
         private string _explicitNullValueDetailed = default!;
 #endif
-        /// <summary>A high level category that communicates the broad category of the transaction.</summary>
+        /// <summary>A high level category that communicates the broad category of the transaction. Can be `null` when no category is available.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Primary { get => _explicitNullValuePrimary; set { _explicitNullValuePrimary = value; AdditionalData?.Remove("primary"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("primary"); else _explicitNullProperties?.Remove("primary"); } }

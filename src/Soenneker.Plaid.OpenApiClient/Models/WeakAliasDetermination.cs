@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace Soenneker.Plaid.OpenApiClient.Models
 {
-    /// <summary>Names that are explicitly marked as low quality either by their `source` list, or by `plaid` by a series of additional checks done by Plaid. Plaid does not ever surface a hit as a result of a weak name alone. If a name has no quality issues, this value will be `none`.</summary>
+    /// <summary>Names that are explicitly marked as low quality either by their `source` list, or by Plaid&apos;s additional checks (`cognito`). Plaid does not ever surface a hit as a result of a weak name alone. If a name has no quality issues, this value will be `none`.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum WeakAliasDetermination
     {
@@ -15,9 +15,9 @@ namespace Soenneker.Plaid.OpenApiClient.Models
         #pragma warning disable CS1591
         Source,
         #pragma warning restore CS1591
-        [EnumMember(Value = "plaid")]
+        [EnumMember(Value = "cognito")]
         #pragma warning disable CS1591
-        Plaid,
+        Cognito,
         #pragma warning restore CS1591
     }
 }

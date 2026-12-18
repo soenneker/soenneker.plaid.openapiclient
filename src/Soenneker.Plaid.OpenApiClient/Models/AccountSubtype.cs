@@ -43,6 +43,10 @@ namespace Soenneker.Plaid.OpenApiClient.Models
         #pragma warning disable CS1591
         Business,
         #pragma warning restore CS1591
+        [EnumMember(Value = "buy now pay later")]
+        #pragma warning disable CS1591
+        BuyNowPayLater,
+        #pragma warning restore CS1591
         [EnumMember(Value = "cash isa")]
         #pragma warning disable CS1591
         CashIsa,

@@ -28,7 +28,7 @@ namespace Soenneker.Plaid.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>ID of the associated business verification.</summary>
+        /// <summary>ID of the associated business verification. Returned as `id` by `/business_verification/create`; pass this value as `business_verification_id` to `/business_verification/get` to retrieve its current status and results.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? BusinessVerificationId { get => _explicitNullValueBusinessVerificationId; set { _explicitNullValueBusinessVerificationId = value; AdditionalData?.Remove("business_verification_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("business_verification_id"); else _explicitNullProperties?.Remove("business_verification_id"); } }

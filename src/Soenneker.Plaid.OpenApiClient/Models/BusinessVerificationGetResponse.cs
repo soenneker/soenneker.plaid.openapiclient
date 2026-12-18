@@ -26,8 +26,6 @@ namespace Soenneker.Plaid.OpenApiClient.Models
             else if (parseNode.GetChildNode("completed_at") is { } nullNodeCompletedAt && nullNodeCompletedAt.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CompletedAt = null;
             if (parseNode.GetChildNode("created_at") is null) { _explicitNullValueCreatedAt = default!; _explicitNullProperties?.Remove("created_at"); }
             else if (parseNode.GetChildNode("created_at") is { } nullNodeCreatedAt && nullNodeCreatedAt.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CreatedAt = null;
-            if (parseNode.GetChildNode("digital_presence_check") is null) { _explicitNullValueDigitalPresenceCheck = default!; _explicitNullProperties?.Remove("digital_presence_check"); }
-            else if (parseNode.GetChildNode("digital_presence_check") is { } nullNodeDigitalPresenceCheck && nullNodeDigitalPresenceCheck.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DigitalPresenceCheck = null;
             if (parseNode.GetChildNode("id") is null) { _explicitNullValueId = default!; _explicitNullProperties?.Remove("id"); }
             else if (parseNode.GetChildNode("id") is { } nullNodeId && nullNodeId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Id = null;
             if (parseNode.GetChildNode("redacted_at") is null) { _explicitNullValueRedactedAt = default!; _explicitNullProperties?.Remove("redacted_at"); }
@@ -44,11 +42,17 @@ namespace Soenneker.Plaid.OpenApiClient.Models
             else if (parseNode.GetChildNode("shareable_url") is { } nullNodeShareableUrl && nullNodeShareableUrl.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ShareableUrl = null;
             if (parseNode.GetChildNode("status") is null) { _explicitNullValueStatus = default!; _explicitNullProperties?.Remove("status"); }
             else if (parseNode.GetChildNode("status") is { } nullNodeStatus && nullNodeStatus.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Status = null;
+            if (parseNode.GetChildNode("template") is null) { _explicitNullValueTemplate = default!; _explicitNullProperties?.Remove("template"); }
+            else if (parseNode.GetChildNode("template") is { } nullNodeTemplate && nullNodeTemplate.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Template = null;
+            if (parseNode.GetChildNode("warnings") is null) { _explicitNullValueWarnings = default!; _explicitNullProperties?.Remove("warnings"); }
+            else if (parseNode.GetChildNode("warnings") is { } nullNodeWarnings && nullNodeWarnings.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Warnings = null;
+            if (parseNode.GetChildNode("watchlist_screening") is null) { _explicitNullValueWatchlistScreening = default!; _explicitNullProperties?.Remove("watchlist_screening"); }
+            else if (parseNode.GetChildNode("watchlist_screening") is { } nullNodeWatchlistScreening && nullNodeWatchlistScreening.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) WatchlistScreening = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Results from the business identity verification check, which matches the submitted business information against data provider records. `officers` is one result for all submitted officers, as reported by the data provider. `registered_agent` compares the submitted officer names against the business&apos;s registered agent. Both are `no_input` when no officers were submitted.</summary>
+        /// <summary>Results of matching submitted business information against provider records. `officers` returns a single match summary for all submitted officer names; `registered_agent` matches those names against the business&apos;s registered-agent records. Both are `no_input` when officer names were omitted. These name matches do not establish individual identity or beneficial ownership. Returned from creation. Until the check finishes (`status` is `waiting_for_prerequisite` or `active`), and for a sole proprietor, where the check doesn&apos;t apply (`status` is `not_applicable`), it has a `null` score, `no_data` match summaries, and `business_details` with `null` values and empty lists. When website analysis or industry classification ran without a business search match, this check has `status: failed` with the same empty results, alongside the website analysis and industry classification results.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Plaid.OpenApiClient.Models.BusinessVerificationCheck? BusinessVerification { get => _explicitNullValueBusinessVerification; set { _explicitNullValueBusinessVerification = value; AdditionalData?.Remove("business_verification"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("business_verification"); else _explicitNullProperties?.Remove("business_verification"); } }
@@ -58,7 +62,7 @@ namespace Soenneker.Plaid.OpenApiClient.Models
         public global::Soenneker.Plaid.OpenApiClient.Models.BusinessVerificationCheck BusinessVerification { get => _explicitNullValueBusinessVerification; set { _explicitNullValueBusinessVerification = value; AdditionalData?.Remove("business_verification"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("business_verification"); else _explicitNullProperties?.Remove("business_verification"); } }
         private global::Soenneker.Plaid.OpenApiClient.Models.BusinessVerificationCheck _explicitNullValueBusinessVerification = default!;
 #endif
-        /// <summary>A unique ID that identifies the end user in your system. Either a `user_id` or the `client_user_id` must be provided. This ID can also be used to associate user-specific data from other Plaid products. Financial Account Matching requires this field and the `/link/token/create` `client_user_id` to be consistent. Personally identifiable information, such as an email address or phone number, should not be used in the `client_user_id`.</summary>
+        /// <summary>A unique ID that identifies the end user in your system. This ID can also be used to associate user-specific data from other Plaid products. Financial Account Matching requires this field and the `/link/token/create` `client_user_id` to be consistent. Personally identifiable information, such as an email address or phone number, should not be used in the `client_user_id`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? ClientUserId { get => _explicitNullValueClientUserId; set { _explicitNullValueClientUserId = value; AdditionalData?.Remove("client_user_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("client_user_id"); else _explicitNullProperties?.Remove("client_user_id"); } }
@@ -74,17 +78,7 @@ namespace Soenneker.Plaid.OpenApiClient.Models
         /// <summary>An ISO8601 formatted timestamp.</summary>
         public DateTimeOffset? CreatedAt { get => _explicitNullValueCreatedAt; set { _explicitNullValueCreatedAt = value; AdditionalData?.Remove("created_at"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("created_at"); else _explicitNullProperties?.Remove("created_at"); } }
         private DateTimeOffset? _explicitNullValueCreatedAt = default!;
-        /// <summary>Results from the digital presence check.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public global::Soenneker.Plaid.OpenApiClient.Models.BusinessDigitalPresenceCheck? DigitalPresenceCheck { get => _explicitNullValueDigitalPresenceCheck; set { _explicitNullValueDigitalPresenceCheck = value; AdditionalData?.Remove("digital_presence_check"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("digital_presence_check"); else _explicitNullProperties?.Remove("digital_presence_check"); } }
-        private global::Soenneker.Plaid.OpenApiClient.Models.BusinessDigitalPresenceCheck? _explicitNullValueDigitalPresenceCheck = default!;
-#nullable restore
-#else
-        public global::Soenneker.Plaid.OpenApiClient.Models.BusinessDigitalPresenceCheck DigitalPresenceCheck { get => _explicitNullValueDigitalPresenceCheck; set { _explicitNullValueDigitalPresenceCheck = value; AdditionalData?.Remove("digital_presence_check"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("digital_presence_check"); else _explicitNullProperties?.Remove("digital_presence_check"); } }
-        private global::Soenneker.Plaid.OpenApiClient.Models.BusinessDigitalPresenceCheck _explicitNullValueDigitalPresenceCheck = default!;
-#endif
-        /// <summary>ID of the associated business verification.</summary>
+        /// <summary>ID of the associated business verification. Returned as `id` by `/business_verification/create`; pass this value as `business_verification_id` to `/business_verification/get` to retrieve its current status and results.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Id { get => _explicitNullValueId; set { _explicitNullValueId = value; AdditionalData?.Remove("id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("id"); else _explicitNullProperties?.Remove("id"); } }
@@ -97,7 +91,7 @@ namespace Soenneker.Plaid.OpenApiClient.Models
         /// <summary>An ISO8601 formatted timestamp.</summary>
         public DateTimeOffset? RedactedAt { get => _explicitNullValueRedactedAt; set { _explicitNullValueRedactedAt = value; AdditionalData?.Remove("redacted_at"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("redacted_at"); else _explicitNullProperties?.Remove("redacted_at"); } }
         private DateTimeOffset? _explicitNullValueRedactedAt = default!;
-        /// <summary>The optional checks requested for this business verification.</summary>
+        /// <summary>The optional checks selected by the template applied to this business verification. Use these values with the verification and check statuses to interpret result availability.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Plaid.OpenApiClient.Models.BusinessVerificationRequestedChecks? RequestedChecks { get => _explicitNullValueRequestedChecks; set { _explicitNullValueRequestedChecks = value; AdditionalData?.Remove("requested_checks"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("requested_checks"); else _explicitNullProperties?.Remove("requested_checks"); } }
@@ -117,7 +111,7 @@ namespace Soenneker.Plaid.OpenApiClient.Models
         public string RequestId { get => _explicitNullValueRequestId; set { _explicitNullValueRequestId = value; AdditionalData?.Remove("request_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("request_id"); else _explicitNullProperties?.Remove("request_id"); } }
         private string _explicitNullValueRequestId = default!;
 #endif
-        /// <summary>Results from the business risk assessment check</summary>
+        /// <summary>Results from the business risk assessment check. Returned from creation. `score` is `null` until the check finishes (`status` is `waiting_for_prerequisite` or `active`), and for a sole proprietor, where the check doesn&apos;t apply (`status` is `not_applicable`). Missing risk evidence isn&apos;t treated as a failure, so when neither the business search nor website analysis returned risk evidence, `status` is `success` and `score` is `null`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Plaid.OpenApiClient.Models.BusinessRiskCheck? RiskCheck { get => _explicitNullValueRiskCheck; set { _explicitNullValueRiskCheck = value; AdditionalData?.Remove("risk_check"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("risk_check"); else _explicitNullProperties?.Remove("risk_check"); } }
@@ -147,9 +141,39 @@ namespace Soenneker.Plaid.OpenApiClient.Models
         public string ShareableUrl { get => _explicitNullValueShareableUrl; set { _explicitNullValueShareableUrl = value; AdditionalData?.Remove("shareable_url"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("shareable_url"); else _explicitNullProperties?.Remove("shareable_url"); } }
         private string _explicitNullValueShareableUrl = default!;
 #endif
-        /// <summary>Status of the overall business verification</summary>
+        /// <summary>Status of the overall business verification. Read this status for the overall outcome and individual check results for supporting details.`active`: The verification is in progress and one or more checks have not finished.`success`: The verification has completed and passed.`failed`: The verification has completed and failed.`pending_review`: The template&apos;s watchlist screening found potential hits that your team must review in the Plaid Dashboard before the verification can complete. `completed_at` is `null` while the verification is in this state. After the review, the status moves to `success` or `failed`, or returns to `active` if other checks are still running.</summary>
         public global::Soenneker.Plaid.OpenApiClient.Models.BusinessVerificationStatusOverall? Status { get => _explicitNullValueStatus; set { _explicitNullValueStatus = value; AdditionalData?.Remove("status"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("status"); else _explicitNullProperties?.Remove("status"); } }
         private global::Soenneker.Plaid.OpenApiClient.Models.BusinessVerificationStatusOverall? _explicitNullValueStatus = default!;
+        /// <summary>The resource ID and applied version number of the template configuring this Business Verification. Publishing a newer version does not change this reference.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Plaid.OpenApiClient.Models.BusinessVerificationTemplateReference? Template { get => _explicitNullValueTemplate; set { _explicitNullValueTemplate = value; AdditionalData?.Remove("template"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("template"); else _explicitNullProperties?.Remove("template"); } }
+        private global::Soenneker.Plaid.OpenApiClient.Models.BusinessVerificationTemplateReference? _explicitNullValueTemplate = default!;
+#nullable restore
+#else
+        public global::Soenneker.Plaid.OpenApiClient.Models.BusinessVerificationTemplateReference Template { get => _explicitNullValueTemplate; set { _explicitNullValueTemplate = value; AdditionalData?.Remove("template"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("template"); else _explicitNullProperties?.Remove("template"); } }
+        private global::Soenneker.Plaid.OpenApiClient.Models.BusinessVerificationTemplateReference _explicitNullValueTemplate = default!;
+#endif
+        /// <summary>Warnings about unavailable or incomplete verification data. An empty array means there are no warnings for this business verification.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Soenneker.Plaid.OpenApiClient.Models.BusinessVerificationWarning>? Warnings { get => _explicitNullValueWarnings; set { _explicitNullValueWarnings = value; AdditionalData?.Remove("warnings"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("warnings"); else _explicitNullProperties?.Remove("warnings"); } }
+        private List<global::Soenneker.Plaid.OpenApiClient.Models.BusinessVerificationWarning>? _explicitNullValueWarnings = default!;
+#nullable restore
+#else
+        public List<global::Soenneker.Plaid.OpenApiClient.Models.BusinessVerificationWarning> Warnings { get => _explicitNullValueWarnings; set { _explicitNullValueWarnings = value; AdditionalData?.Remove("warnings"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("warnings"); else _explicitNullProperties?.Remove("warnings"); } }
+        private List<global::Soenneker.Plaid.OpenApiClient.Models.BusinessVerificationWarning> _explicitNullValueWarnings = default!;
+#endif
+        /// <summary>Results from the initial entity watchlist screening for this business verification. When watchlist screening isn&apos;t configured on the template, the object is still returned, with a `status` of `not_applicable`.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Plaid.OpenApiClient.Models.BusinessWatchlistScreeningCheck? WatchlistScreening { get => _explicitNullValueWatchlistScreening; set { _explicitNullValueWatchlistScreening = value; AdditionalData?.Remove("watchlist_screening"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("watchlist_screening"); else _explicitNullProperties?.Remove("watchlist_screening"); } }
+        private global::Soenneker.Plaid.OpenApiClient.Models.BusinessWatchlistScreeningCheck? _explicitNullValueWatchlistScreening = default!;
+#nullable restore
+#else
+        public global::Soenneker.Plaid.OpenApiClient.Models.BusinessWatchlistScreeningCheck WatchlistScreening { get => _explicitNullValueWatchlistScreening; set { _explicitNullValueWatchlistScreening = value; AdditionalData?.Remove("watchlist_screening"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("watchlist_screening"); else _explicitNullProperties?.Remove("watchlist_screening"); } }
+        private global::Soenneker.Plaid.OpenApiClient.Models.BusinessWatchlistScreeningCheck _explicitNullValueWatchlistScreening = default!;
+#endif
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Plaid.OpenApiClient.Models.BusinessVerificationGetResponse"/> and sets the default values.
         /// </summary>
@@ -173,13 +197,12 @@ namespace Soenneker.Plaid.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(13)
+            return new Dictionary<string, Action<IParseNode>>(15)
             {
                 { "business_verification", n => { BusinessVerification = n.GetObjectValue<global::Soenneker.Plaid.OpenApiClient.Models.BusinessVerificationCheck>(global::Soenneker.Plaid.OpenApiClient.Models.BusinessVerificationCheck.CreateFromDiscriminatorValue); } },
                 { "client_user_id", n => { ClientUserId = n.GetStringValue(); } },
                 { "completed_at", n => { CompletedAt = n.GetDateTimeOffsetValue(); } },
                 { "created_at", n => { CreatedAt = n.GetDateTimeOffsetValue(); } },
-                { "digital_presence_check", n => { DigitalPresenceCheck = n.GetObjectValue<global::Soenneker.Plaid.OpenApiClient.Models.BusinessDigitalPresenceCheck>(global::Soenneker.Plaid.OpenApiClient.Models.BusinessDigitalPresenceCheck.CreateFromDiscriminatorValue); } },
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "redacted_at", n => { RedactedAt = n.GetDateTimeOffsetValue(); } },
                 { "request_id", n => { RequestId = n.GetStringValue(); } },
@@ -188,6 +211,9 @@ namespace Soenneker.Plaid.OpenApiClient.Models
                 { "search_terms", n => { SearchTerms = n.GetObjectValue<global::Soenneker.Plaid.OpenApiClient.Models.BusinessSearchTerms>(global::Soenneker.Plaid.OpenApiClient.Models.BusinessSearchTerms.CreateFromDiscriminatorValue); } },
                 { "shareable_url", n => { ShareableUrl = n.GetStringValue(); } },
                 { "status", n => { var parsed = n.GetEnumValue<global::Soenneker.Plaid.OpenApiClient.Models.BusinessVerificationStatusOverall>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueStatus = default; _explicitNullProperties?.Remove("status"); AdditionalData["status"] = unknown; } else { Status = parsed; AdditionalData.Remove("status"); } } },
+                { "template", n => { Template = n.GetObjectValue<global::Soenneker.Plaid.OpenApiClient.Models.BusinessVerificationTemplateReference>(global::Soenneker.Plaid.OpenApiClient.Models.BusinessVerificationTemplateReference.CreateFromDiscriminatorValue); } },
+                { "warnings", n => { Warnings = n.GetCollectionOfObjectValues<global::Soenneker.Plaid.OpenApiClient.Models.BusinessVerificationWarning>(global::Soenneker.Plaid.OpenApiClient.Models.BusinessVerificationWarning.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "watchlist_screening", n => { WatchlistScreening = n.GetObjectValue<global::Soenneker.Plaid.OpenApiClient.Models.BusinessWatchlistScreeningCheck>(global::Soenneker.Plaid.OpenApiClient.Models.BusinessWatchlistScreeningCheck.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -201,7 +227,6 @@ namespace Soenneker.Plaid.OpenApiClient.Models
             writer.WriteStringValue("client_user_id", ClientUserId);
             writer.WriteDateTimeOffsetValue("completed_at", CompletedAt);
             writer.WriteDateTimeOffsetValue("created_at", CreatedAt);
-            writer.WriteObjectValue<global::Soenneker.Plaid.OpenApiClient.Models.BusinessDigitalPresenceCheck>("digital_presence_check", DigitalPresenceCheck);
             writer.WriteStringValue("id", Id);
             writer.WriteDateTimeOffsetValue("redacted_at", RedactedAt);
             writer.WriteObjectValue<global::Soenneker.Plaid.OpenApiClient.Models.BusinessVerificationRequestedChecks>("requested_checks", RequestedChecks);
@@ -210,6 +235,9 @@ namespace Soenneker.Plaid.OpenApiClient.Models
             writer.WriteObjectValue<global::Soenneker.Plaid.OpenApiClient.Models.BusinessSearchTerms>("search_terms", SearchTerms);
             writer.WriteStringValue("shareable_url", ShareableUrl);
             writer.WriteEnumValue<global::Soenneker.Plaid.OpenApiClient.Models.BusinessVerificationStatusOverall>("status", Status);
+            writer.WriteObjectValue<global::Soenneker.Plaid.OpenApiClient.Models.BusinessVerificationTemplateReference>("template", Template);
+            writer.WriteCollectionOfObjectValues<global::Soenneker.Plaid.OpenApiClient.Models.BusinessVerificationWarning>("warnings", Warnings);
+            writer.WriteObjectValue<global::Soenneker.Plaid.OpenApiClient.Models.BusinessWatchlistScreeningCheck>("watchlist_screening", WatchlistScreening);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

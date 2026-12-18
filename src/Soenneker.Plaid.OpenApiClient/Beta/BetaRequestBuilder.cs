@@ -5,6 +5,7 @@ using Microsoft.Kiota.Abstractions;
 using Soenneker.Plaid.OpenApiClient.Beta.Cash_advance;
 using Soenneker.Plaid.OpenApiClient.Beta.Credit;
 using Soenneker.Plaid.OpenApiClient.Beta.Ewa_report;
+using Soenneker.Plaid.OpenApiClient.Beta.Incidents;
 using Soenneker.Plaid.OpenApiClient.Beta.Issues;
 using Soenneker.Plaid.OpenApiClient.Beta.Partner;
 using Soenneker.Plaid.OpenApiClient.Beta.Transactions;
@@ -35,6 +36,11 @@ namespace Soenneker.Plaid.OpenApiClient.Beta
         public global::Soenneker.Plaid.OpenApiClient.Beta.Ewa_report.Ewa_reportRequestBuilder Ewa_report
         {
             get => new global::Soenneker.Plaid.OpenApiClient.Beta.Ewa_report.Ewa_reportRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The incidents property</summary>
+        public global::Soenneker.Plaid.OpenApiClient.Beta.Incidents.IncidentsRequestBuilder Incidents
+        {
+            get => new global::Soenneker.Plaid.OpenApiClient.Beta.Incidents.IncidentsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The issues property</summary>
         public global::Soenneker.Plaid.OpenApiClient.Beta.Issues.IssuesRequestBuilder Issues

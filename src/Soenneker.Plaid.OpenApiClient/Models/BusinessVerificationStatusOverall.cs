@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace Soenneker.Plaid.OpenApiClient.Models
 {
-    /// <summary>Status of the overall business verification</summary>
+    /// <summary>Status of the overall business verification. Read this status for the overall outcome and individual check results for supporting details.`active`: The verification is in progress and one or more checks have not finished.`success`: The verification has completed and passed.`failed`: The verification has completed and failed.`pending_review`: The template&apos;s watchlist screening found potential hits that your team must review in the Plaid Dashboard before the verification can complete. `completed_at` is `null` while the verification is in this state. After the review, the status moves to `success` or `failed`, or returns to `active` if other checks are still running.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum BusinessVerificationStatusOverall
     {
@@ -18,6 +18,10 @@ namespace Soenneker.Plaid.OpenApiClient.Models
         [EnumMember(Value = "failed")]
         #pragma warning disable CS1591
         Failed,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "pending_review")]
+        #pragma warning disable CS1591
+        PendingReview,
         #pragma warning restore CS1591
     }
 }

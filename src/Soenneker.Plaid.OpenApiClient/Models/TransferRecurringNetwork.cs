@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace Soenneker.Plaid.OpenApiClient.Models
 {
-    /// <summary>Networks eligible for recurring transfers.</summary>
+    /// <summary>Networks eligible for recurring transfers. `rtp` recurring transfers are not enabled by default. To request access, contact your account manager.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum TransferRecurringNetwork
     {

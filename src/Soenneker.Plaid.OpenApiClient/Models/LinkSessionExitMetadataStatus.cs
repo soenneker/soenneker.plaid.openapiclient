@@ -34,6 +34,8 @@ namespace Soenneker.Plaid.OpenApiClient.Models
             else if (parseNode.GetChildNode("requires_oauth") is { } nullNodeRequiresOauth && nullNodeRequiresOauth.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RequiresOauth = null;
             if (parseNode.GetChildNode("requires_questions") is null) { _explicitNullValueRequiresQuestions = default!; _explicitNullProperties?.Remove("requires_questions"); }
             else if (parseNode.GetChildNode("requires_questions") is { } nullNodeRequiresQuestions && nullNodeRequiresQuestions.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RequiresQuestions = null;
+            if (parseNode.GetChildNode("requires_recaptcha") is null) { _explicitNullValueRequiresRecaptcha = default!; _explicitNullProperties?.Remove("requires_recaptcha"); }
+            else if (parseNode.GetChildNode("requires_recaptcha") is { } nullNodeRequiresRecaptcha && nullNodeRequiresRecaptcha.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RequiresRecaptcha = null;
             if (parseNode.GetChildNode("requires_selections") is null) { _explicitNullValueRequiresSelections = default!; _explicitNullProperties?.Remove("requires_selections"); }
             else if (parseNode.GetChildNode("requires_selections") is { } nullNodeRequiresSelections && nullNodeRequiresSelections.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RequiresSelections = null;
         }
@@ -50,7 +52,7 @@ namespace Soenneker.Plaid.OpenApiClient.Models
         public UntypedNode ChooseDevice { get => _explicitNullValueChooseDevice; set { _explicitNullValueChooseDevice = value; AdditionalData?.Remove("choose_device"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("choose_device"); else _explicitNullProperties?.Remove("choose_device"); } }
         private UntypedNode _explicitNullValueChooseDevice = default!;
 #endif
-        /// <summary>User exited the Link flow after unsuccessfully (no results returned) searching for a financial institution</summary>
+        /// <summary>User exited the Link flow on the institution selection pane. Typically this occurs after the user unsuccessfully (no results returned) searched for a financial institution. Note that this status does not necessarily indicate that the user was unable to find their institution, as it is used for all user exits that occur from the institution selection pane, regardless of other user behavior.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public UntypedNode? InstitutionNotFound { get => _explicitNullValueInstitutionNotFound; set { _explicitNullValueInstitutionNotFound = value; AdditionalData?.Remove("institution_not_found"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("institution_not_found"); else _explicitNullProperties?.Remove("institution_not_found"); } }
@@ -120,6 +122,16 @@ namespace Soenneker.Plaid.OpenApiClient.Models
         public UntypedNode RequiresQuestions { get => _explicitNullValueRequiresQuestions; set { _explicitNullValueRequiresQuestions = value; AdditionalData?.Remove("requires_questions"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("requires_questions"); else _explicitNullProperties?.Remove("requires_questions"); } }
         private UntypedNode _explicitNullValueRequiresQuestions = default!;
 #endif
+        /// <summary>User prompted to solve a reCAPTCHA challenge</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public UntypedNode? RequiresRecaptcha { get => _explicitNullValueRequiresRecaptcha; set { _explicitNullValueRequiresRecaptcha = value; AdditionalData?.Remove("requires_recaptcha"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("requires_recaptcha"); else _explicitNullProperties?.Remove("requires_recaptcha"); } }
+        private UntypedNode? _explicitNullValueRequiresRecaptcha = default!;
+#nullable restore
+#else
+        public UntypedNode RequiresRecaptcha { get => _explicitNullValueRequiresRecaptcha; set { _explicitNullValueRequiresRecaptcha = value; AdditionalData?.Remove("requires_recaptcha"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("requires_recaptcha"); else _explicitNullProperties?.Remove("requires_recaptcha"); } }
+        private UntypedNode _explicitNullValueRequiresRecaptcha = default!;
+#endif
         /// <summary>User prompted to answer multiple choice question(s)</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -153,7 +165,7 @@ namespace Soenneker.Plaid.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(9)
+            return new Dictionary<string, Action<IParseNode>>(10)
             {
                 { "choose_device", n => { ChooseDevice = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
                 { "institution_not_found", n => { InstitutionNotFound = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
@@ -163,6 +175,7 @@ namespace Soenneker.Plaid.OpenApiClient.Models
                 { "requires_credentials", n => { RequiresCredentials = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
                 { "requires_oauth", n => { RequiresOauth = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
                 { "requires_questions", n => { RequiresQuestions = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "requires_recaptcha", n => { RequiresRecaptcha = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
                 { "requires_selections", n => { RequiresSelections = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
             };
         }
@@ -181,6 +194,7 @@ namespace Soenneker.Plaid.OpenApiClient.Models
             writer.WriteObjectValue<UntypedNode>("requires_credentials", RequiresCredentials);
             writer.WriteObjectValue<UntypedNode>("requires_oauth", RequiresOauth);
             writer.WriteObjectValue<UntypedNode>("requires_questions", RequiresQuestions);
+            writer.WriteObjectValue<UntypedNode>("requires_recaptcha", RequiresRecaptcha);
             writer.WriteObjectValue<UntypedNode>("requires_selections", RequiresSelections);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);

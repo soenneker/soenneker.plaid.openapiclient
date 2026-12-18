@@ -73,7 +73,7 @@ namespace Soenneker.Plaid.OpenApiClient.Models
         public List<global::Soenneker.Plaid.OpenApiClient.Models.WebhookEventDeliveryStatus?> DeliveryStatuses { get => _explicitNullValueDeliveryStatuses; set { _explicitNullValueDeliveryStatuses = value; AdditionalData?.Remove("delivery_statuses"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("delivery_statuses"); else _explicitNullProperties?.Remove("delivery_statuses"); } }
         private List<global::Soenneker.Plaid.OpenApiClient.Models.WebhookEventDeliveryStatus?> _explicitNullValueDeliveryStatuses = default!;
 #endif
-        /// <summary>Return only events for these Items.</summary>
+        /// <summary>Return only events for these Items. Up to 100 Item IDs.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<string>? ItemIds { get => _explicitNullValueItemIds; set { _explicitNullValueItemIds = value; AdditionalData?.Remove("item_ids"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("item_ids"); else _explicitNullProperties?.Remove("item_ids"); } }
@@ -96,7 +96,7 @@ namespace Soenneker.Plaid.OpenApiClient.Models
         /// <summary>Return events sent at or after this time, in ISO 8601 format. Must be within the last 7 days. Ignored if `cursor` is provided. If you omit both `cursor` and `start_time`, results start with the oldest retained event.</summary>
         public DateTimeOffset? StartTime { get => _explicitNullValueStartTime; set { _explicitNullValueStartTime = value; AdditionalData?.Remove("start_time"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("start_time"); else _explicitNullProperties?.Remove("start_time"); } }
         private DateTimeOffset? _explicitNullValueStartTime = default!;
-        /// <summary>Return only events with these webhook codes, for example `ERROR`. Case-sensitive.</summary>
+        /// <summary>Return only events with these webhook codes, for example `ERROR`. Case-sensitive. Up to 10 values.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<string>? WebhookCodes { get => _explicitNullValueWebhookCodes; set { _explicitNullValueWebhookCodes = value; AdditionalData?.Remove("webhook_codes"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("webhook_codes"); else _explicitNullProperties?.Remove("webhook_codes"); } }
@@ -106,7 +106,7 @@ namespace Soenneker.Plaid.OpenApiClient.Models
         public List<string> WebhookCodes { get => _explicitNullValueWebhookCodes; set { _explicitNullValueWebhookCodes = value; AdditionalData?.Remove("webhook_codes"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("webhook_codes"); else _explicitNullProperties?.Remove("webhook_codes"); } }
         private List<string> _explicitNullValueWebhookCodes = default!;
 #endif
-        /// <summary>Return only events with these webhook types, for example `ITEM`. Case-sensitive.</summary>
+        /// <summary>Return only events with these webhook types, for example `ITEM`. Case-sensitive. Up to 10 values.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<string>? WebhookTypes { get => _explicitNullValueWebhookTypes; set { _explicitNullValueWebhookTypes = value; AdditionalData?.Remove("webhook_types"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("webhook_types"); else _explicitNullProperties?.Remove("webhook_types"); } }

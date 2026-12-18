@@ -30,6 +30,8 @@ namespace Soenneker.Plaid.OpenApiClient.Models
             else if (parseNode.GetChildNode("include_identity_match") is { } nullNodeIncludeIdentityMatch && nullNodeIncludeIdentityMatch.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) IncludeIdentityMatch = null;
             if (parseNode.GetChildNode("include_investments") is null) { _explicitNullValueIncludeInvestments = default!; _explicitNullProperties?.Remove("include_investments"); }
             else if (parseNode.GetChildNode("include_investments") is { } nullNodeIncludeInvestments && nullNodeIncludeInvestments.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) IncludeInvestments = null;
+            if (parseNode.GetChildNode("is_embedded_cra_consent") is null) { _explicitNullValueIsEmbeddedCraConsent = default!; _explicitNullProperties?.Remove("is_embedded_cra_consent"); }
+            else if (parseNode.GetChildNode("is_embedded_cra_consent") is { } nullNodeIsEmbeddedCraConsent && nullNodeIsEmbeddedCraConsent.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) IsEmbeddedCraConsent = null;
             if (parseNode.GetChildNode("products") is null) { _explicitNullValueProducts = default!; _explicitNullProperties?.Remove("products"); }
             else if (parseNode.GetChildNode("products") is { } nullNodeProducts && nullNodeProducts.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Products = null;
             if (parseNode.GetChildNode("scope") is null) { _explicitNullValueScope = default!; _explicitNullProperties?.Remove("scope"); }
@@ -63,7 +65,10 @@ namespace Soenneker.Plaid.OpenApiClient.Models
         /// <summary>Indicates that investment data should be extracted from the linked account(s).</summary>
         public bool? IncludeInvestments { get => _explicitNullValueIncludeInvestments; set { _explicitNullValueIncludeInvestments = value; AdditionalData?.Remove("include_investments"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("include_investments"); else _explicitNullProperties?.Remove("include_investments"); } }
         private bool? _explicitNullValueIncludeInvestments = default!;
-        /// <summary>The Plaid Check products, versions, and options to generate for the report.</summary>
+        /// <summary>Set to `true` to request an Embedded CRA Consent session. Defaults to `false`.</summary>
+        public bool? IsEmbeddedCraConsent { get => _explicitNullValueIsEmbeddedCraConsent; set { _explicitNullValueIsEmbeddedCraConsent = value; AdditionalData?.Remove("is_embedded_cra_consent"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("is_embedded_cra_consent"); else _explicitNullProperties?.Remove("is_embedded_cra_consent"); } }
+        private bool? _explicitNullValueIsEmbeddedCraConsent = default!;
+        /// <summary>The Plaid Check products, versions, and options to generate for the report. Required for `cra_prism` and `cra_ultrafico`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Soenneker.Plaid.OpenApiClient.Models.CraReportProduct>? Products { get => _explicitNullValueProducts; set { _explicitNullValueProducts = value; AdditionalData?.Remove("products"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("products"); else _explicitNullProperties?.Remove("products"); } }
@@ -99,7 +104,7 @@ namespace Soenneker.Plaid.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(8)
+            return new Dictionary<string, Action<IParseNode>>(9)
             {
                 { "client_report_id", n => { ClientReportId = n.GetStringValue(); } },
                 { "days_requested", n => { DaysRequested = n.GetIntValue(); } },
@@ -107,6 +112,7 @@ namespace Soenneker.Plaid.OpenApiClient.Models
                 { "decision_stage", n => { var parsed = n.GetEnumValue<global::Soenneker.Plaid.OpenApiClient.Models.CraReportDecisionStage>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueDecisionStage = default; _explicitNullProperties?.Remove("decision_stage"); AdditionalData["decision_stage"] = unknown; } else { DecisionStage = parsed; AdditionalData.Remove("decision_stage"); } } },
                 { "include_identity_match", n => { IncludeIdentityMatch = n.GetBoolValue(); } },
                 { "include_investments", n => { IncludeInvestments = n.GetBoolValue(); } },
+                { "is_embedded_cra_consent", n => { IsEmbeddedCraConsent = n.GetBoolValue(); } },
                 { "products", n => { Products = n.GetCollectionOfObjectValues<global::Soenneker.Plaid.OpenApiClient.Models.CraReportProduct>(global::Soenneker.Plaid.OpenApiClient.Models.CraReportProduct.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "scope", n => { var parsed = n.GetEnumValue<global::Soenneker.Plaid.OpenApiClient.Models.LinkTokenCreateRequestCraReportParameterScope>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueScope = default; _explicitNullProperties?.Remove("scope"); AdditionalData["scope"] = unknown; } else { Scope = parsed; AdditionalData.Remove("scope"); } } },
             };
@@ -124,6 +130,7 @@ namespace Soenneker.Plaid.OpenApiClient.Models
             writer.WriteEnumValue<global::Soenneker.Plaid.OpenApiClient.Models.CraReportDecisionStage>("decision_stage", DecisionStage);
             writer.WriteBoolValue("include_identity_match", IncludeIdentityMatch);
             writer.WriteBoolValue("include_investments", IncludeInvestments);
+            writer.WriteBoolValue("is_embedded_cra_consent", IsEmbeddedCraConsent);
             writer.WriteCollectionOfObjectValues<global::Soenneker.Plaid.OpenApiClient.Models.CraReportProduct>("products", Products);
             writer.WriteEnumValue<global::Soenneker.Plaid.OpenApiClient.Models.LinkTokenCreateRequestCraReportParameterScope>("scope", Scope);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);

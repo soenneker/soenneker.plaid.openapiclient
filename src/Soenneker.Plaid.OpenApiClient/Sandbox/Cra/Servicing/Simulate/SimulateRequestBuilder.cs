@@ -34,7 +34,7 @@ namespace Soenneker.Plaid.OpenApiClient.Sandbox.Cra.Servicing.Simulate
         {
         }
         /// <summary>
-        /// Use the `/sandbox/cra/servicing/simulate` endpoint to synchronously seed a CRA Servicing report in the Sandbox environment and return a `report_id` that can be fetched via `/cra/check_report/base_report/get` or `/cra/check_report/income_insights/get`. This endpoint also fires a `CRA_REPORT_UPDATED` webhook, mirroring the notification a live subscription would emit.
+        /// Use the `/sandbox/cra/servicing/simulate` endpoint to simulate a report update for a CRA Servicing subscription in the Sandbox environment. The endpoint seeds a report, returns a `report_id` that can be fetched via `/cra/report/get` with `decision_stage` set to `SERVICING`, and fires a `CRA_REPORT_UPDATED` webhook, mirroring the notification a live subscription would emit.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Plaid.OpenApiClient.Models.SandboxCraServicingSimulateResponse"/></returns>
         /// <param name="body">SandboxCraServicingSimulateRequest defines the request schema for `/sandbox/cra/servicing/simulate`</param>
@@ -59,7 +59,7 @@ namespace Soenneker.Plaid.OpenApiClient.Sandbox.Cra.Servicing.Simulate
             return await RequestAdapter.SendAsync<global::Soenneker.Plaid.OpenApiClient.Models.SandboxCraServicingSimulateResponse>(requestInfo, global::Soenneker.Plaid.OpenApiClient.Models.SandboxCraServicingSimulateResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Use the `/sandbox/cra/servicing/simulate` endpoint to synchronously seed a CRA Servicing report in the Sandbox environment and return a `report_id` that can be fetched via `/cra/check_report/base_report/get` or `/cra/check_report/income_insights/get`. This endpoint also fires a `CRA_REPORT_UPDATED` webhook, mirroring the notification a live subscription would emit.
+        /// Use the `/sandbox/cra/servicing/simulate` endpoint to simulate a report update for a CRA Servicing subscription in the Sandbox environment. The endpoint seeds a report, returns a `report_id` that can be fetched via `/cra/report/get` with `decision_stage` set to `SERVICING`, and fires a `CRA_REPORT_UPDATED` webhook, mirroring the notification a live subscription would emit.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">SandboxCraServicingSimulateRequest defines the request schema for `/sandbox/cra/servicing/simulate`</param>

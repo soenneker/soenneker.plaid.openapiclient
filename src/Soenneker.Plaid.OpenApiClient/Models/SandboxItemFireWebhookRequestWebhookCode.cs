@@ -11,6 +11,10 @@ namespace Soenneker.Plaid.OpenApiClient.Models
         #pragma warning disable CS1591
         DefaultUpdate,
         #pragma warning restore CS1591
+        [EnumMember(Value = "HISTORICAL_UPDATE")]
+        #pragma warning disable CS1591
+        HistoricalUpdate,
+        #pragma warning restore CS1591
         [EnumMember(Value = "NEW_ACCOUNTS_AVAILABLE")]
         #pragma warning disable CS1591
         NewAccountsAvailable,

@@ -3,25 +3,29 @@ using System.Runtime.Serialization;
 using System;
 namespace Soenneker.Plaid.OpenApiClient.Models
 {
-    /// <summary>Status of the digital presence check</summary>
+    /// <summary>The review site the listing is on. `other` is a site not listed here.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    public enum BusinessVerificationStatusWebPresenceCheck
+    public enum BusinessReviewSource
     {
-        [EnumMember(Value = "active")]
+        [EnumMember(Value = "yelp")]
         #pragma warning disable CS1591
-        Active,
+        Yelp,
         #pragma warning restore CS1591
-        [EnumMember(Value = "success")]
+        [EnumMember(Value = "google")]
         #pragma warning disable CS1591
-        Success,
+        Google,
         #pragma warning restore CS1591
-        [EnumMember(Value = "failed")]
+        [EnumMember(Value = "trustpilot")]
         #pragma warning disable CS1591
-        Failed,
+        Trustpilot,
         #pragma warning restore CS1591
-        [EnumMember(Value = "not_applicable")]
+        [EnumMember(Value = "tripadvisor")]
         #pragma warning disable CS1591
-        NotApplicable,
+        Tripadvisor,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "other")]
+        #pragma warning disable CS1591
+        Other,
         #pragma warning restore CS1591
     }
 }

@@ -371,5 +371,13 @@ namespace Soenneker.Plaid.OpenApiClient.Models
         #pragma warning disable CS1591
         Whop,
         #pragma warning restore CS1591
+        [EnumMember(Value = "coinbase")]
+        #pragma warning disable CS1591
+        Coinbase,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "upward")]
+        #pragma warning disable CS1591
+        Upward,
+        #pragma warning restore CS1591
     }
 }

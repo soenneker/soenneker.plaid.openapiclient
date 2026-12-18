@@ -15,5 +15,9 @@ namespace Soenneker.Plaid.OpenApiClient.Models
         #pragma warning disable CS1591
         ClientUser,
         #pragma warning restore CS1591
+        [EnumMember(Value = "ON_US")]
+        #pragma warning disable CS1591
+        OnUs,
+        #pragma warning restore CS1591
     }
 }

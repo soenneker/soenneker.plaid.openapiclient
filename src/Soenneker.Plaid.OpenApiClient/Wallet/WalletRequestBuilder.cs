@@ -5,6 +5,7 @@ using Microsoft.Kiota.Abstractions;
 using Soenneker.Plaid.OpenApiClient.Wallet.Create;
 using Soenneker.Plaid.OpenApiClient.Wallet.Get;
 using Soenneker.Plaid.OpenApiClient.Wallet.List;
+using Soenneker.Plaid.OpenApiClient.Wallet.Payee;
 using Soenneker.Plaid.OpenApiClient.Wallet.Transaction;
 using System.Collections.Generic;
 using System.IO;
@@ -32,6 +33,11 @@ namespace Soenneker.Plaid.OpenApiClient.Wallet
         public global::Soenneker.Plaid.OpenApiClient.Wallet.List.ListRequestBuilder List
         {
             get => new global::Soenneker.Plaid.OpenApiClient.Wallet.List.ListRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The payee property</summary>
+        public global::Soenneker.Plaid.OpenApiClient.Wallet.Payee.PayeeRequestBuilder Payee
+        {
+            get => new global::Soenneker.Plaid.OpenApiClient.Wallet.Payee.PayeeRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The transaction property</summary>
         public global::Soenneker.Plaid.OpenApiClient.Wallet.Transaction.TransactionRequestBuilder Transaction

@@ -42,7 +42,7 @@ namespace Soenneker.Plaid.OpenApiClient.Models
         public List<global::Soenneker.Plaid.OpenApiClient.Models.CreditCardLiability> Credit { get => _explicitNullValueCredit; set { _explicitNullValueCredit = value; AdditionalData?.Remove("credit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("credit"); else _explicitNullProperties?.Remove("credit"); } }
         private List<global::Soenneker.Plaid.OpenApiClient.Models.CreditCardLiability> _explicitNullValueCredit = default!;
 #endif
-        /// <summary>The line of credit accounts returned. This field is omitted when using plaid-python earlier than 13.0.0 or plaid-ruby earlier than 50.0.0.</summary>
+        /// <summary>The line of credit accounts returned. This field is omitted when using plaid-python earlier than 13.0.0.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Soenneker.Plaid.OpenApiClient.Models.LineOfCreditLiability>? LineOfCredit { get => _explicitNullValueLineOfCredit; set { _explicitNullValueLineOfCredit = value; AdditionalData?.Remove("line_of_credit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("line_of_credit"); else _explicitNullProperties?.Remove("line_of_credit"); } }
@@ -52,7 +52,7 @@ namespace Soenneker.Plaid.OpenApiClient.Models
         public List<global::Soenneker.Plaid.OpenApiClient.Models.LineOfCreditLiability> LineOfCredit { get => _explicitNullValueLineOfCredit; set { _explicitNullValueLineOfCredit = value; AdditionalData?.Remove("line_of_credit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("line_of_credit"); else _explicitNullProperties?.Remove("line_of_credit"); } }
         private List<global::Soenneker.Plaid.OpenApiClient.Models.LineOfCreditLiability> _explicitNullValueLineOfCredit = default!;
 #endif
-        /// <summary>The closed-end loan accounts returned. This field is omitted when using plaid-python earlier than 13.0.0 or plaid-ruby earlier than 50.0.0.</summary>
+        /// <summary>The closed-end loan accounts returned. This field is omitted when using plaid-python earlier than 13.0.0.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Soenneker.Plaid.OpenApiClient.Models.LoanLiability>? Loan { get => _explicitNullValueLoan; set { _explicitNullValueLoan = value; AdditionalData?.Remove("loan"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("loan"); else _explicitNullProperties?.Remove("loan"); } }

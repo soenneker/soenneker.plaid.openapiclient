@@ -151,15 +151,15 @@ namespace Soenneker.Plaid.OpenApiClient.Models
         public string MerchantName { get => _explicitNullValueMerchantName; set { _explicitNullValueMerchantName = value; AdditionalData?.Remove("merchant_name"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("merchant_name"); else _explicitNullProperties?.Remove("merchant_name"); } }
         private string _explicitNullValueMerchantName = default!;
 #endif
-        /// <summary>Information describing the intent of the transaction. Most relevant for personal finance use cases, but not limited to such use cases.See the [taxonomy CSV file](https://plaid.com/documents/pfc-taxonomy-all.csv) for a full list of personal finance categories. If you are migrating to personal finance categories from the legacy categories, also refer to the [migration guide](https://plaid.com/docs/transactions/pfc-migration/).</summary>
+        /// <summary>The category of the transaction stream. Plaid maps it from the stream&apos;s legacy category instead of predicting it with a model, so `confidence_level` is always `UNKNOWN`. `version` is the taxonomy version of the returned category. If `v2` is requested and the category can&apos;t be mapped to the `v2` taxonomy, `version` is `v1`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Soenneker.Plaid.OpenApiClient.Models.PersonalFinanceCategory? PersonalFinanceCategory { get => _explicitNullValuePersonalFinanceCategory; set { _explicitNullValuePersonalFinanceCategory = value; AdditionalData?.Remove("personal_finance_category"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("personal_finance_category"); else _explicitNullProperties?.Remove("personal_finance_category"); } }
-        private global::Soenneker.Plaid.OpenApiClient.Models.PersonalFinanceCategory? _explicitNullValuePersonalFinanceCategory = default!;
+        public global::Soenneker.Plaid.OpenApiClient.Models.TransactionStreamPersonalFinanceCategory? PersonalFinanceCategory { get => _explicitNullValuePersonalFinanceCategory; set { _explicitNullValuePersonalFinanceCategory = value; AdditionalData?.Remove("personal_finance_category"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("personal_finance_category"); else _explicitNullProperties?.Remove("personal_finance_category"); } }
+        private global::Soenneker.Plaid.OpenApiClient.Models.TransactionStreamPersonalFinanceCategory? _explicitNullValuePersonalFinanceCategory = default!;
 #nullable restore
 #else
-        public global::Soenneker.Plaid.OpenApiClient.Models.PersonalFinanceCategory PersonalFinanceCategory { get => _explicitNullValuePersonalFinanceCategory; set { _explicitNullValuePersonalFinanceCategory = value; AdditionalData?.Remove("personal_finance_category"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("personal_finance_category"); else _explicitNullProperties?.Remove("personal_finance_category"); } }
-        private global::Soenneker.Plaid.OpenApiClient.Models.PersonalFinanceCategory _explicitNullValuePersonalFinanceCategory = default!;
+        public global::Soenneker.Plaid.OpenApiClient.Models.TransactionStreamPersonalFinanceCategory PersonalFinanceCategory { get => _explicitNullValuePersonalFinanceCategory; set { _explicitNullValuePersonalFinanceCategory = value; AdditionalData?.Remove("personal_finance_category"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("personal_finance_category"); else _explicitNullProperties?.Remove("personal_finance_category"); } }
+        private global::Soenneker.Plaid.OpenApiClient.Models.TransactionStreamPersonalFinanceCategory _explicitNullValuePersonalFinanceCategory = default!;
 #endif
         /// <summary>The predicted date of the next payment. This will only be set if the next payment date can be predicted.</summary>
         public Date? PredictedNextDate { get => _explicitNullValuePredictedNextDate; set { _explicitNullValuePredictedNextDate = value; AdditionalData?.Remove("predicted_next_date"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("predicted_next_date"); else _explicitNullProperties?.Remove("predicted_next_date"); } }
@@ -225,7 +225,7 @@ namespace Soenneker.Plaid.OpenApiClient.Models
                 { "last_date", n => { LastDate = n.GetDateValue(); } },
                 { "last_user_modified_datetime", n => { LastUserModifiedDatetime = n.GetDateTimeOffsetValue(); } },
                 { "merchant_name", n => { MerchantName = n.GetStringValue(); } },
-                { "personal_finance_category", n => { PersonalFinanceCategory = n.GetObjectValue<global::Soenneker.Plaid.OpenApiClient.Models.PersonalFinanceCategory>(global::Soenneker.Plaid.OpenApiClient.Models.PersonalFinanceCategory.CreateFromDiscriminatorValue); } },
+                { "personal_finance_category", n => { PersonalFinanceCategory = n.GetObjectValue<global::Soenneker.Plaid.OpenApiClient.Models.TransactionStreamPersonalFinanceCategory>(global::Soenneker.Plaid.OpenApiClient.Models.TransactionStreamPersonalFinanceCategory.CreateFromDiscriminatorValue); } },
                 { "predicted_next_date", n => { PredictedNextDate = n.GetDateValue(); } },
                 { "status", n => { var parsed = n.GetEnumValue<global::Soenneker.Plaid.OpenApiClient.Models.TransactionStreamStatus>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueStatus = default; _explicitNullProperties?.Remove("status"); AdditionalData["status"] = unknown; } else { Status = parsed; AdditionalData.Remove("status"); } } },
                 { "stream_id", n => { StreamId = n.GetStringValue(); } },
@@ -252,7 +252,7 @@ namespace Soenneker.Plaid.OpenApiClient.Models
             writer.WriteDateValue("last_date", LastDate);
             writer.WriteDateTimeOffsetValue("last_user_modified_datetime", LastUserModifiedDatetime);
             writer.WriteStringValue("merchant_name", MerchantName);
-            writer.WriteObjectValue<global::Soenneker.Plaid.OpenApiClient.Models.PersonalFinanceCategory>("personal_finance_category", PersonalFinanceCategory);
+            writer.WriteObjectValue<global::Soenneker.Plaid.OpenApiClient.Models.TransactionStreamPersonalFinanceCategory>("personal_finance_category", PersonalFinanceCategory);
             writer.WriteDateValue("predicted_next_date", PredictedNextDate);
             writer.WriteEnumValue<global::Soenneker.Plaid.OpenApiClient.Models.TransactionStreamStatus>("status", Status);
             writer.WriteStringValue("stream_id", StreamId);

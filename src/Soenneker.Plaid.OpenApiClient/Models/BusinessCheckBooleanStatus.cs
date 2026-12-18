@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace Soenneker.Plaid.OpenApiClient.Models
 {
-    /// <summary>Tri-state boolean status, where `no_data` indicates the check could not determine a value.</summary>
+    /// <summary>Tri-state boolean status. `yes` means true, `no` means false, and `no_data` means the check could not determine a value.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum BusinessCheckBooleanStatus
     {

@@ -34,7 +34,7 @@ namespace Soenneker.Plaid.OpenApiClient.Business_verification.Get
         {
         }
         /// <summary>
-        /// Retrieve the current state of a specific business verification.
+        /// Retrieve the current status and results of a business verification. After receiving a `BUSINESS_VERIFICATION` webhook with `webhook_code: STATUS_UPDATED`, pass the payload&apos;s `business_verification_id` and call this endpoint in the Plaid environment specified in the payload.If you haven&apos;t received a webhook with a final status, poll this endpoint in the same environment as `/business_verification/create`, using the `id` from that response as `business_verification_id`. Stop polling when the top-level `status` is `success` or `failed`. A verification in `pending_review` stays there until your team reviews its screening hits in the Plaid Dashboard, so it can remain in that state much longer than automated checks take.Result objects can be `null` while checks are processing or when no result is available. Read the overall `status` and individual check results to determine the outcome.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Plaid.OpenApiClient.Models.BusinessVerificationGetResponse"/></returns>
         /// <param name="body">Request input for fetching a business verification</param>
@@ -54,7 +54,7 @@ namespace Soenneker.Plaid.OpenApiClient.Business_verification.Get
             return await RequestAdapter.SendAsync<global::Soenneker.Plaid.OpenApiClient.Models.BusinessVerificationGetResponse>(requestInfo, global::Soenneker.Plaid.OpenApiClient.Models.BusinessVerificationGetResponse.CreateFromDiscriminatorValue, new global::System.Collections.Generic.Dictionary<string, global::Microsoft.Kiota.Abstractions.Serialization.ParsableFactory<global::Microsoft.Kiota.Abstractions.Serialization.IParsable>> { { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue }, { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue } }, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Retrieve the current state of a specific business verification.
+        /// Retrieve the current status and results of a business verification. After receiving a `BUSINESS_VERIFICATION` webhook with `webhook_code: STATUS_UPDATED`, pass the payload&apos;s `business_verification_id` and call this endpoint in the Plaid environment specified in the payload.If you haven&apos;t received a webhook with a final status, poll this endpoint in the same environment as `/business_verification/create`, using the `id` from that response as `business_verification_id`. Stop polling when the top-level `status` is `success` or `failed`. A verification in `pending_review` stays there until your team reviews its screening hits in the Plaid Dashboard, so it can remain in that state much longer than automated checks take.Result objects can be `null` while checks are processing or when no result is available. Read the overall `status` and individual check results to determine the outcome.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">Request input for fetching a business verification</param>

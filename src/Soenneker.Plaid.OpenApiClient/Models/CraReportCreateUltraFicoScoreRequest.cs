@@ -50,7 +50,7 @@ namespace Soenneker.Plaid.OpenApiClient.Models
         public string FicoScoringRequestId { get => _explicitNullValueFicoScoringRequestId; set { _explicitNullValueFicoScoringRequestId = value; AdditionalData?.Remove("fico_scoring_request_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("fico_scoring_request_id"); else _explicitNullProperties?.Remove("fico_scoring_request_id"); } }
         private string _explicitNullValueFicoScoringRequestId = default!;
 #endif
-        /// <summary>Client-generated identifier used to correlate a scoring request with its result.</summary>
+        /// <summary>Client-generated identifier used to correlate a scoring request with its result. Nonempty values must be unique within `ultrafico_score_requests`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? RequestCorrelationId { get => _explicitNullValueRequestCorrelationId; set { _explicitNullValueRequestCorrelationId = value; AdditionalData?.Remove("request_correlation_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("request_correlation_id"); else _explicitNullProperties?.Remove("request_correlation_id"); } }

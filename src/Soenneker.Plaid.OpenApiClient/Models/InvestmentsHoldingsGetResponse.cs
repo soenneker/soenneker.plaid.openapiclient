@@ -44,7 +44,7 @@ namespace Soenneker.Plaid.OpenApiClient.Models
 #endif
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The holdings belonging to investment accounts associated with the Item. Details of the securities in the holdings are provided in the `securities` field. </summary>
+        /// <summary>The holdings belonging to investment accounts associated with the Item. Details of the securities in the holdings are provided in the `securities` field.An account can contain multiple holdings with the same `security_id`, such as when the institution reports a security as separate positions by contribution source or vesting schedule. Holdings have no unique identifier, and no combination of holding fields is guaranteed to be unique. Treat each response as a complete snapshot of the account&apos;s holdings that replaces any holdings you stored previously. To combine holdings into one entry per security, add up the `quantity`, `institution_value`, and `cost_basis` of the holdings that share an `account_id` and `security_id`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Soenneker.Plaid.OpenApiClient.Models.Holding>? Holdings { get => _explicitNullValueHoldings; set { _explicitNullValueHoldings = value; AdditionalData?.Remove("holdings"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("holdings"); else _explicitNullProperties?.Remove("holdings"); } }

@@ -28,6 +28,8 @@ namespace Soenneker.Plaid.OpenApiClient.Models
             else if (parseNode.GetChildNode("idempotency_key") is { } nullNodeIdempotencyKey && nullNodeIdempotencyKey.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) IdempotencyKey = null;
             if (parseNode.GetChildNode("originating_fund_source") is null) { _explicitNullValueOriginatingFundSource = default!; _explicitNullProperties?.Remove("originating_fund_source"); }
             else if (parseNode.GetChildNode("originating_fund_source") is { } nullNodeOriginatingFundSource && nullNodeOriginatingFundSource.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) OriginatingFundSource = null;
+            if (parseNode.GetChildNode("payee_verification_id") is null) { _explicitNullValuePayeeVerificationId = default!; _explicitNullProperties?.Remove("payee_verification_id"); }
+            else if (parseNode.GetChildNode("payee_verification_id") is { } nullNodePayeeVerificationId && nullNodePayeeVerificationId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PayeeVerificationId = null;
             if (parseNode.GetChildNode("reference") is null) { _explicitNullValueReference = default!; _explicitNullProperties?.Remove("reference"); }
             else if (parseNode.GetChildNode("reference") is { } nullNodeReference && nullNodeReference.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Reference = null;
             if (parseNode.GetChildNode("secret") is null) { _explicitNullValueSecret = default!; _explicitNullProperties?.Remove("secret"); }
@@ -90,7 +92,17 @@ namespace Soenneker.Plaid.OpenApiClient.Models
         public global::Soenneker.Plaid.OpenApiClient.Models.OriginatingFundSource OriginatingFundSource { get => _explicitNullValueOriginatingFundSource; set { _explicitNullValueOriginatingFundSource = value; AdditionalData?.Remove("originating_fund_source"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("originating_fund_source"); else _explicitNullProperties?.Remove("originating_fund_source"); } }
         private global::Soenneker.Plaid.OpenApiClient.Models.OriginatingFundSource _explicitNullValueOriginatingFundSource = default!;
 #endif
-        /// <summary>A reference for the transaction. This must be a string of 6 to 18 characters containing only letters, numbers, and spaces.Ensure that the `reference` field is unique for each transaction.</summary>
+        /// <summary>The ID of a payee verification from `/wallet/payee/verification/create`. The payout uses that check&apos;s result and does not run another check. Plaid rejects the request if the check is for a different wallet or a different payee account, or if the check&apos;s status is `ERROR`.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? PayeeVerificationId { get => _explicitNullValuePayeeVerificationId; set { _explicitNullValuePayeeVerificationId = value; AdditionalData?.Remove("payee_verification_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("payee_verification_id"); else _explicitNullProperties?.Remove("payee_verification_id"); } }
+        private string? _explicitNullValuePayeeVerificationId = default!;
+#nullable restore
+#else
+        public string PayeeVerificationId { get => _explicitNullValuePayeeVerificationId; set { _explicitNullValuePayeeVerificationId = value; AdditionalData?.Remove("payee_verification_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("payee_verification_id"); else _explicitNullProperties?.Remove("payee_verification_id"); } }
+        private string _explicitNullValuePayeeVerificationId = default!;
+#endif
+        /// <summary>A reference for the transaction. This must be a string of 6 to 18 characters containing only letters, numbers, and spaces. The characters must not all be the same.Ensure that the `reference` field is unique for each transaction.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Reference { get => _explicitNullValueReference; set { _explicitNullValueReference = value; AdditionalData?.Remove("reference"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("reference"); else _explicitNullProperties?.Remove("reference"); } }
@@ -153,13 +165,14 @@ namespace Soenneker.Plaid.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(9)
+            return new Dictionary<string, Action<IParseNode>>(10)
             {
                 { "amount", n => { Amount = n.GetObjectValue<global::Soenneker.Plaid.OpenApiClient.Models.WalletTransactionAmount>(global::Soenneker.Plaid.OpenApiClient.Models.WalletTransactionAmount.CreateFromDiscriminatorValue); } },
                 { "client_id", n => { ClientId = n.GetStringValue(); } },
                 { "counterparty", n => { Counterparty = n.GetObjectValue<global::Soenneker.Plaid.OpenApiClient.Models.WalletTransactionCounterparty>(global::Soenneker.Plaid.OpenApiClient.Models.WalletTransactionCounterparty.CreateFromDiscriminatorValue); } },
                 { "idempotency_key", n => { IdempotencyKey = n.GetStringValue(); } },
                 { "originating_fund_source", n => { OriginatingFundSource = n.GetObjectValue<global::Soenneker.Plaid.OpenApiClient.Models.OriginatingFundSource>(global::Soenneker.Plaid.OpenApiClient.Models.OriginatingFundSource.CreateFromDiscriminatorValue); } },
+                { "payee_verification_id", n => { PayeeVerificationId = n.GetStringValue(); } },
                 { "reference", n => { Reference = n.GetStringValue(); } },
                 { "secret", n => { Secret = n.GetStringValue(); } },
                 { "user_id", n => { UserId = n.GetStringValue(); } },
@@ -178,6 +191,7 @@ namespace Soenneker.Plaid.OpenApiClient.Models
             writer.WriteObjectValue<global::Soenneker.Plaid.OpenApiClient.Models.WalletTransactionCounterparty>("counterparty", Counterparty);
             writer.WriteStringValue("idempotency_key", IdempotencyKey);
             writer.WriteObjectValue<global::Soenneker.Plaid.OpenApiClient.Models.OriginatingFundSource>("originating_fund_source", OriginatingFundSource);
+            writer.WriteStringValue("payee_verification_id", PayeeVerificationId);
             writer.WriteStringValue("reference", Reference);
             writer.WriteStringValue("secret", Secret);
             writer.WriteStringValue("user_id", UserId);

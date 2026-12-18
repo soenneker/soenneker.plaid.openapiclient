@@ -48,7 +48,7 @@ namespace Soenneker.Plaid.OpenApiClient.Models
         public string RequestId { get => _explicitNullValueRequestId; set { _explicitNullValueRequestId = value; AdditionalData?.Remove("request_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("request_id"); else _explicitNullProperties?.Remove("request_id"); } }
         private string _explicitNullValueRequestId = default!;
 #endif
-        /// <summary>If the Asset Report generation was successful but identity information cannot be returned, this array will contain information about the errors causing identity information to be missing</summary>
+        /// <summary>Warnings about data Plaid couldn&apos;t retrieve for a report that otherwise generated successfully, such as missing owner, transactions, investments, or Bank Income Insights data.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Soenneker.Plaid.OpenApiClient.Models.Warning>? Warnings { get => _explicitNullValueWarnings; set { _explicitNullValueWarnings = value; AdditionalData?.Remove("warnings"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("warnings"); else _explicitNullProperties?.Remove("warnings"); } }

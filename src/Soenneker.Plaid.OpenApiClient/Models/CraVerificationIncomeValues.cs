@@ -26,7 +26,7 @@ namespace Soenneker.Plaid.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Gross Income modeled from trends of observed transactions.</summary>
+        /// <summary>Estimated gross income. For `EARNED_INCOME.SALARY` streams, Plaid estimates gross income from net income by adding back estimated income tax, Social Security, Medicare, and estimated 401(k) and health insurance withholdings. For `RETIREMENT.*` streams, Plaid adds back estimated income tax only. For all other income categories, `gross_income` equals `net_income`.</summary>
         public double? GrossIncome { get => _explicitNullValueGrossIncome; set { _explicitNullValueGrossIncome = value; AdditionalData?.Remove("gross_income"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("gross_income"); else _explicitNullProperties?.Remove("gross_income"); } }
         private double? _explicitNullValueGrossIncome = default!;
         /// <summary>Net Income estimated from observed transactions.</summary>

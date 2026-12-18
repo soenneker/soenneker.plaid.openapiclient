@@ -34,7 +34,7 @@ namespace Soenneker.Plaid.OpenApiClient.Sandbox.Transfer.Simulate
         {
         }
         /// <summary>
-        /// Use the `/sandbox/transfer/simulate` endpoint to simulate a transfer event in the Sandbox environment.  Note that while an event will be simulated and will appear when using endpoints such as `/transfer/event/sync` or `/transfer/event/list`, no transactions will actually take place and funds will not move between accounts, even within the Sandbox.
+        /// Use the `/sandbox/transfer/simulate` endpoint to simulate a transfer event in the Sandbox environment. The event will appear when using endpoints such as `/transfer/event/sync` or `/transfer/event/list`, and Plaid Ledger balances will change as they would for the same event in Production. The balance of the end user&apos;s account will not change, and no transaction will be added to that account.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Plaid.OpenApiClient.Models.SandboxTransferSimulateResponse"/></returns>
         /// <param name="body">Defines the request schema for `/sandbox/transfer/simulate`</param>
@@ -59,7 +59,7 @@ namespace Soenneker.Plaid.OpenApiClient.Sandbox.Transfer.Simulate
             return await RequestAdapter.SendAsync<global::Soenneker.Plaid.OpenApiClient.Models.SandboxTransferSimulateResponse>(requestInfo, global::Soenneker.Plaid.OpenApiClient.Models.SandboxTransferSimulateResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Use the `/sandbox/transfer/simulate` endpoint to simulate a transfer event in the Sandbox environment.  Note that while an event will be simulated and will appear when using endpoints such as `/transfer/event/sync` or `/transfer/event/list`, no transactions will actually take place and funds will not move between accounts, even within the Sandbox.
+        /// Use the `/sandbox/transfer/simulate` endpoint to simulate a transfer event in the Sandbox environment. The event will appear when using endpoints such as `/transfer/event/sync` or `/transfer/event/list`, and Plaid Ledger balances will change as they would for the same event in Production. The balance of the end user&apos;s account will not change, and no transaction will be added to that account.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">Defines the request schema for `/sandbox/transfer/simulate`</param>

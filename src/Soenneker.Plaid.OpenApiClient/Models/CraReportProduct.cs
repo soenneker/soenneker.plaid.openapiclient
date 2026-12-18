@@ -55,6 +55,7 @@ namespace Soenneker.Plaid.OpenApiClient.Models
                 "cra_base_report" => new global::Soenneker.Plaid.OpenApiClient.Models.CraReportProductCraReportCreateBaseReportProductConfig(),
                 "cra_cashflow_insights" => new global::Soenneker.Plaid.OpenApiClient.Models.CraReportProductCraReportCreateCashflowInsightsProductConfig(),
                 "cra_home_lending" => new global::Soenneker.Plaid.OpenApiClient.Models.CraReportProductCraReportCreateHomeLendingProductConfig(),
+                "cra_home_lending_insights" => new global::Soenneker.Plaid.OpenApiClient.Models.CraReportProductCraReportCreateHomeLendingInsightsProductConfig(),
                 "cra_home_lending_voa" => new global::Soenneker.Plaid.OpenApiClient.Models.CraReportProductCraReportCreateHomeLendingVoaProductConfig(),
                 "cra_income_complete" => new global::Soenneker.Plaid.OpenApiClient.Models.CraReportProductCraReportCreateIncomeCompleteBundleProductConfig(),
                 "cra_income_insights" => new global::Soenneker.Plaid.OpenApiClient.Models.CraReportProductCraReportCreateIncomeInsightsProductConfig(),

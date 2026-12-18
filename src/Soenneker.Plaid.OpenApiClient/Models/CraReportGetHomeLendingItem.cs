@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.Plaid.OpenApiClient.Models
 {
     /// <summary>
-    /// An Item used to generate `cra_home_lending`, with each account&apos;s owners, identity match scores, and primary account prediction.
+    /// An Item used to generate `cra_home_lending_insights`, with each account&apos;s owners, identity match scores, and primary account prediction.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class CraReportGetHomeLendingItem : IAdditionalDataHolder, IParsable

@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace Soenneker.Plaid.OpenApiClient.Models
 {
-    /// <summary>The status of the income sources.`ACTIVE`: The income source is active.`INACTIVE`: The income source is inactive.`UNKNOWN`: The income source status is unknown.</summary>
+    /// <summary>The status of the income sources.`ACTIVE`: An income stream is active when its most recent transaction is within a set number of days of the report date. The number of days depends on the pay frequency: 8 days for `DAILY`, 15 days for `WEEKLY` or `UNKNOWN`, 23 days for `BIWEEKLY` or `SEMI_MONTHLY`, and 38 days for `MONTHLY`.`INACTIVE`: An income stream is inactive when its most recent transaction is not within the number of days listed for its pay frequency under `ACTIVE`.`UNKNOWN`: The income source status is unknown.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum CraBankIncomeStatus
     {

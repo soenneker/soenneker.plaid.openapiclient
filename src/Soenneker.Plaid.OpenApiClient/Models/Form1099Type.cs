@@ -19,5 +19,9 @@ namespace Soenneker.Plaid.OpenApiClient.Models
         #pragma warning disable CS1591
         Form1099TypeK,
         #pragma warning restore CS1591
+        [EnumMember(Value = "FORM_1099_TYPE_NEC")]
+        #pragma warning disable CS1591
+        Form1099TypeNec,
+        #pragma warning restore CS1591
     }
 }

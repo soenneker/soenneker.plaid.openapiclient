@@ -37,7 +37,7 @@ namespace Soenneker.Plaid.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The party initiating a wire transfer. Will be `null` if the transaction is not a wire transfer.</summary>
+        /// <summary>The party initiating a wire transfer. This field is not currently populated and is always `null`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? ByOrderOf { get => _explicitNullValueByOrderOf; set { _explicitNullValueByOrderOf = value; AdditionalData?.Remove("by_order_of"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("by_order_of"); else _explicitNullProperties?.Remove("by_order_of"); } }
@@ -47,7 +47,7 @@ namespace Soenneker.Plaid.OpenApiClient.Models
         public string ByOrderOf { get => _explicitNullValueByOrderOf; set { _explicitNullValueByOrderOf = value; AdditionalData?.Remove("by_order_of"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("by_order_of"); else _explicitNullProperties?.Remove("by_order_of"); } }
         private string _explicitNullValueByOrderOf = default!;
 #endif
-        /// <summary>For transfers, the party that is receiving the transaction.</summary>
+        /// <summary>For transfers, the party that is receiving the transaction. This field is not currently populated and is always `null`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Payee { get => _explicitNullValuePayee; set { _explicitNullValuePayee = value; AdditionalData?.Remove("payee"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("payee"); else _explicitNullProperties?.Remove("payee"); } }
@@ -57,7 +57,7 @@ namespace Soenneker.Plaid.OpenApiClient.Models
         public string Payee { get => _explicitNullValuePayee; set { _explicitNullValuePayee = value; AdditionalData?.Remove("payee"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("payee"); else _explicitNullProperties?.Remove("payee"); } }
         private string _explicitNullValuePayee = default!;
 #endif
-        /// <summary>For transfers, the party that is paying the transaction.</summary>
+        /// <summary>For transfers, the party that is paying the transaction. This field is not currently populated and is always `null`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Payer { get => _explicitNullValuePayer; set { _explicitNullValuePayer = value; AdditionalData?.Remove("payer"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("payer"); else _explicitNullProperties?.Remove("payer"); } }
@@ -87,7 +87,7 @@ namespace Soenneker.Plaid.OpenApiClient.Models
         public string PaymentProcessor { get => _explicitNullValuePaymentProcessor; set { _explicitNullValuePaymentProcessor = value; AdditionalData?.Remove("payment_processor"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("payment_processor"); else _explicitNullProperties?.Remove("payment_processor"); } }
         private string _explicitNullValuePaymentProcessor = default!;
 #endif
-        /// <summary>The ACH PPD ID for the payer.</summary>
+        /// <summary>The ACH PPD ID for the payer. This field is not currently populated and is always `null`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? PpdId { get => _explicitNullValuePpdId; set { _explicitNullValuePpdId = value; AdditionalData?.Remove("ppd_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("ppd_id"); else _explicitNullProperties?.Remove("ppd_id"); } }
@@ -97,7 +97,7 @@ namespace Soenneker.Plaid.OpenApiClient.Models
         public string PpdId { get => _explicitNullValuePpdId; set { _explicitNullValuePpdId = value; AdditionalData?.Remove("ppd_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("ppd_id"); else _explicitNullProperties?.Remove("ppd_id"); } }
         private string _explicitNullValuePpdId = default!;
 #endif
-        /// <summary>The payer-supplied description of the transfer.</summary>
+        /// <summary>The payer-supplied description of the transfer. This field is not currently populated and is always `null`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Reason { get => _explicitNullValueReason; set { _explicitNullValueReason = value; AdditionalData?.Remove("reason"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("reason"); else _explicitNullProperties?.Remove("reason"); } }

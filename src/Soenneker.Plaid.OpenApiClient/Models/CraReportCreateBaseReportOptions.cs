@@ -26,7 +26,7 @@ namespace Soenneker.Plaid.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Exclude transactions from the Base Report. Each account&apos;s `transactions` field is returned as an empty array. Insights and other products in the report are not affected.</summary>
+        /// <summary>Exclude transactions from the Base Report. Each account&apos;s `transactions` field is returned as an empty array. Insights and other products in the report are not affected. Requests that also set `include_investments` to `true` are rejected with an `INVALID_FIELD` error.</summary>
         public bool? ExcludeTransactions { get => _explicitNullValueExcludeTransactions; set { _explicitNullValueExcludeTransactions = value; AdditionalData?.Remove("exclude_transactions"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("exclude_transactions"); else _explicitNullProperties?.Remove("exclude_transactions"); } }
         private bool? _explicitNullValueExcludeTransactions = default!;
         /// <summary>Require the report to include identity information. If identity information is not available, report generation fails.</summary>

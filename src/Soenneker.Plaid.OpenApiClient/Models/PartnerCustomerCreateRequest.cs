@@ -131,10 +131,10 @@ namespace Soenneker.Plaid.OpenApiClient.Models
         public global::Soenneker.Plaid.OpenApiClient.Models.PartnerEndCustomerCustomerSupportInfo CustomerSupportInfo { get => _explicitNullValueCustomerSupportInfo; set { _explicitNullValueCustomerSupportInfo = value; AdditionalData?.Remove("customer_support_info"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("customer_support_info"); else _explicitNullProperties?.Remove("customer_support_info"); } }
         private global::Soenneker.Plaid.OpenApiClient.Models.PartnerEndCustomerCustomerSupportInfo _explicitNullValueCustomerSupportInfo = default!;
 #endif
-        /// <summary>Denotes whether the partner has forwarded the Plaid bank addendum to the end customer.</summary>
+        /// <summary>Must be `true`. Confirms that the partner has forwarded the Plaid bank addendum to the end customer.</summary>
         public bool? IsBankAddendumCompleted { get => _explicitNullValueIsBankAddendumCompleted; set { _explicitNullValueIsBankAddendumCompleted = value; AdditionalData?.Remove("is_bank_addendum_completed"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("is_bank_addendum_completed"); else _explicitNullProperties?.Remove("is_bank_addendum_completed"); } }
         private bool? _explicitNullValueIsBankAddendumCompleted = default!;
-        /// <summary>Denotes whether or not the partner has completed attestation of diligence for the end customer to be created.</summary>
+        /// <summary>Must be `true`. Confirms that the partner has completed diligence on the end customer to be created.</summary>
         public bool? IsDiligenceAttested { get => _explicitNullValueIsDiligenceAttested; set { _explicitNullValueIsDiligenceAttested = value; AdditionalData?.Remove("is_diligence_attested"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("is_diligence_attested"); else _explicitNullProperties?.Remove("is_diligence_attested"); } }
         private bool? _explicitNullValueIsDiligenceAttested = default!;
         /// <summary>The end customer&apos;s legal name. This will be shared with financial institutions as part of the OAuth registration process. It will not be shown to end users.</summary>
@@ -157,7 +157,7 @@ namespace Soenneker.Plaid.OpenApiClient.Models
         public string Logo { get => _explicitNullValueLogo; set { _explicitNullValueLogo = value; AdditionalData?.Remove("logo"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("logo"); else _explicitNullProperties?.Remove("logo"); } }
         private string _explicitNullValueLogo = default!;
 #endif
-        /// <summary>The products to be enabled for the end customer. If empty or `null`, this field will default to the products enabled for the reseller at the time this endpoint is called.</summary>
+        /// <summary>The products to be enabled for the end customer. If empty or `null`, defaults to the products enabled for the reseller in the end customer&apos;s country, excluding Transfer.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Soenneker.Plaid.OpenApiClient.Models.Products?>? Products { get => _explicitNullValueProducts; set { _explicitNullValueProducts = value; AdditionalData?.Remove("products"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("products"); else _explicitNullProperties?.Remove("products"); } }

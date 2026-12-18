@@ -34,15 +34,15 @@ namespace Soenneker.Plaid.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The version of the Base Report to use. `V1` and `V2` are supported. Defaults to `V1`.</summary>
+        /// <summary>The version of the Base Report to use. `V1` and `V2` are supported. Defaults to `V1`. Requests that set `V2` and also request GSE or Home Lending reports are rejected with an `INVALID_FIELD` error.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Soenneker.Plaid.OpenApiClient.Models.CraCheckReportCreateBaseReportOptionsBaseReportVersion? BaseReportVersion { get => _explicitNullValueBaseReportVersion; set { _explicitNullValueBaseReportVersion = value; AdditionalData?.Remove("base_report_version"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("base_report_version"); else _explicitNullProperties?.Remove("base_report_version"); } }
-        private global::Soenneker.Plaid.OpenApiClient.Models.CraCheckReportCreateBaseReportOptionsBaseReportVersion? _explicitNullValueBaseReportVersion = default!;
+        public global::Soenneker.Plaid.OpenApiClient.Models.BaseReportVersion? BaseReportVersion { get => _explicitNullValueBaseReportVersion; set { _explicitNullValueBaseReportVersion = value; AdditionalData?.Remove("base_report_version"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("base_report_version"); else _explicitNullProperties?.Remove("base_report_version"); } }
+        private global::Soenneker.Plaid.OpenApiClient.Models.BaseReportVersion? _explicitNullValueBaseReportVersion = default!;
 #nullable restore
 #else
-        public global::Soenneker.Plaid.OpenApiClient.Models.CraCheckReportCreateBaseReportOptionsBaseReportVersion BaseReportVersion { get => _explicitNullValueBaseReportVersion; set { _explicitNullValueBaseReportVersion = value; AdditionalData?.Remove("base_report_version"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("base_report_version"); else _explicitNullProperties?.Remove("base_report_version"); } }
-        private global::Soenneker.Plaid.OpenApiClient.Models.CraCheckReportCreateBaseReportOptionsBaseReportVersion _explicitNullValueBaseReportVersion = default!;
+        public global::Soenneker.Plaid.OpenApiClient.Models.BaseReportVersion BaseReportVersion { get => _explicitNullValueBaseReportVersion; set { _explicitNullValueBaseReportVersion = value; AdditionalData?.Remove("base_report_version"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("base_report_version"); else _explicitNullProperties?.Remove("base_report_version"); } }
+        private global::Soenneker.Plaid.OpenApiClient.Models.BaseReportVersion _explicitNullValueBaseReportVersion = default!;
 #endif
         /// <summary>Client-generated identifier, which can be used by lenders to track loan applications.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -54,7 +54,7 @@ namespace Soenneker.Plaid.OpenApiClient.Models
         public string ClientReportId { get => _explicitNullValueClientReportId; set { _explicitNullValueClientReportId = value; AdditionalData?.Remove("client_report_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("client_report_id"); else _explicitNullProperties?.Remove("client_report_id"); } }
         private string _explicitNullValueClientReportId = default!;
 #endif
-        /// <summary>When set to `true`, this option excludes account transaction records from the Base Report before it is stored. In the `/cra/check_report/base_report/get` response, each account&apos;s `transactions` field remains present as an empty array. This option does not affect insight calculations.Omitting this option or setting it to `null` or `false` preserves existing behavior. These values do not override any client configuration that excludes transactions.Requests with `exclude_transactions` set to `true` are rejected with an `INVALID_FIELD` error if they also request GSE or Home Lending reports. A Base Report created with this option set to `true` cannot be used to generate those reports later.</summary>
+        /// <summary>When set to `true`, this option excludes account transaction records from the Base Report before it is stored. In the `/cra/check_report/base_report/get` response, each account&apos;s `transactions` field remains present as an empty array. This option does not affect insight calculations.Omitting this option or setting it to `null` or `false` preserves existing behavior. These values do not override any client configuration that excludes transactions.Requests with `exclude_transactions` set to `true` are rejected with an `INVALID_FIELD` error if they also request GSE or Home Lending reports. A Base Report created with this option set to `true` cannot be used to generate those reports later. Requests that set both `exclude_transactions` and `include_investments` to `true` are also rejected with an `INVALID_FIELD` error.</summary>
         public bool? ExcludeTransactions { get => _explicitNullValueExcludeTransactions; set { _explicitNullValueExcludeTransactions = value; AdditionalData?.Remove("exclude_transactions"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("exclude_transactions"); else _explicitNullProperties?.Remove("exclude_transactions"); } }
         private bool? _explicitNullValueExcludeTransactions = default!;
         /// <summary>Specifies options for initializing Link to create reports that can be shared with GSEs for mortgage verification.</summary>
@@ -106,7 +106,7 @@ namespace Soenneker.Plaid.OpenApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>(6)
             {
-                { "base_report_version", n => { BaseReportVersion = n.GetObjectValue<global::Soenneker.Plaid.OpenApiClient.Models.CraCheckReportCreateBaseReportOptionsBaseReportVersion>(global::Soenneker.Plaid.OpenApiClient.Models.CraCheckReportCreateBaseReportOptionsBaseReportVersion.CreateFromDiscriminatorValue); } },
+                { "base_report_version", n => { BaseReportVersion = n.GetObjectValue<global::Soenneker.Plaid.OpenApiClient.Models.BaseReportVersion>(global::Soenneker.Plaid.OpenApiClient.Models.BaseReportVersion.CreateFromDiscriminatorValue); } },
                 { "client_report_id", n => { ClientReportId = n.GetStringValue(); } },
                 { "exclude_transactions", n => { ExcludeTransactions = n.GetBoolValue(); } },
                 { "gse_options", n => { GseOptions = n.GetObjectValue<global::Soenneker.Plaid.OpenApiClient.Models.LinkTokenCreateRequestCraOptionsBaseReportGseOptions>(global::Soenneker.Plaid.OpenApiClient.Models.LinkTokenCreateRequestCraOptionsBaseReportGseOptions.CreateFromDiscriminatorValue); } },
@@ -121,7 +121,7 @@ namespace Soenneker.Plaid.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteObjectValue<global::Soenneker.Plaid.OpenApiClient.Models.CraCheckReportCreateBaseReportOptionsBaseReportVersion>("base_report_version", BaseReportVersion);
+            writer.WriteObjectValue<global::Soenneker.Plaid.OpenApiClient.Models.BaseReportVersion>("base_report_version", BaseReportVersion);
             writer.WriteStringValue("client_report_id", ClientReportId);
             writer.WriteBoolValue("exclude_transactions", ExcludeTransactions);
             writer.WriteObjectValue<global::Soenneker.Plaid.OpenApiClient.Models.LinkTokenCreateRequestCraOptionsBaseReportGseOptions>("gse_options", GseOptions);

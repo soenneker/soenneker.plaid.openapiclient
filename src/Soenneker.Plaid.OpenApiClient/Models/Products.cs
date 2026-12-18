@@ -151,6 +151,10 @@ namespace Soenneker.Plaid.OpenApiClient.Models
         #pragma warning disable CS1591
         CraHomeLending,
         #pragma warning restore CS1591
+        [EnumMember(Value = "cra_home_lending_insights")]
+        #pragma warning disable CS1591
+        CraHomeLendingInsights,
+        #pragma warning restore CS1591
         [EnumMember(Value = "cra_lend_score_complete")]
         #pragma warning disable CS1591
         CraLendScoreComplete,
@@ -162,6 +166,18 @@ namespace Soenneker.Plaid.OpenApiClient.Models
         [EnumMember(Value = "cra_home_lending_voa")]
         #pragma warning disable CS1591
         CraHomeLendingVoa,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "cra_prism")]
+        #pragma warning disable CS1591
+        CraPrism,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "cra_ultrafico")]
+        #pragma warning disable CS1591
+        CraUltrafico,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "cra")]
+        #pragma warning disable CS1591
+        Cra,
         #pragma warning restore CS1591
         [EnumMember(Value = "layer")]
         #pragma warning disable CS1591

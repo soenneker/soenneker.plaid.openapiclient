@@ -9,7 +9,7 @@ using System;
 namespace Soenneker.Plaid.OpenApiClient.Models
 {
     /// <summary>
-    /// The business the data provider matched, and the records it holds for it. When there is no business search result, for example when only industry classification ran, every scalar is `null` and every list is empty. `incorporation_date` is the date the business was incorporated, or `null` when not available.
+    /// The business the data provider matched, and the records it holds for it. When there is no business search result, for example when only industry classification or website analysis ran, every scalar is `null` and every list is empty, while `industry` and `website_analysis` still report their results. `incorporation_date` is the date the business was incorporated, or `null` when not available.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class BusinessDetails : IAdditionalDataHolder, IParsable
@@ -43,6 +43,8 @@ namespace Soenneker.Plaid.OpenApiClient.Models
             else if (parseNode.GetChildNode("registrations") is { } nullNodeRegistrations && nullNodeRegistrations.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Registrations = null;
             if (parseNode.GetChildNode("sec_registrations") is null) { _explicitNullValueSecRegistrations = default!; _explicitNullProperties?.Remove("sec_registrations"); }
             else if (parseNode.GetChildNode("sec_registrations") is { } nullNodeSecRegistrations && nullNodeSecRegistrations.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SecRegistrations = null;
+            if (parseNode.GetChildNode("website_analysis") is null) { _explicitNullValueWebsiteAnalysis = default!; _explicitNullProperties?.Remove("website_analysis"); }
+            else if (parseNode.GetChildNode("website_analysis") is { } nullNodeWebsiteAnalysis && nullNodeWebsiteAnalysis.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) WebsiteAnalysis = null;
             if (parseNode.GetChildNode("websites") is null) { _explicitNullValueWebsites = default!; _explicitNullProperties?.Remove("websites"); }
             else if (parseNode.GetChildNode("websites") is { } nullNodeWebsites && nullNodeWebsites.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Websites = null;
         }
@@ -155,6 +157,16 @@ namespace Soenneker.Plaid.OpenApiClient.Models
         public List<global::Soenneker.Plaid.OpenApiClient.Models.BusinessSecRegistration> SecRegistrations { get => _explicitNullValueSecRegistrations; set { _explicitNullValueSecRegistrations = value; AdditionalData?.Remove("sec_registrations"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("sec_registrations"); else _explicitNullProperties?.Remove("sec_registrations"); } }
         private List<global::Soenneker.Plaid.OpenApiClient.Models.BusinessSecRegistration> _explicitNullValueSecRegistrations = default!;
 #endif
+        /// <summary>Results of website analysis: how well the business&apos;s online presence matched the submitted business information, what the analysis found about the submitted website, and the social media profiles and review site listings the data provider found for the business. `null` when the verification did not include website analysis, or when no website analysis result is available.`is_parked` indicates whether the domain is undeveloped or displays a parked page. `email_is_deliverable` indicates whether email for the analyzed domain is reported as deliverable; it does not verify control of an individual mailbox. These fields and `ssl.is_valid` use `yes` for true, `no` for false, and `no_data` when a result is unavailable, including when no website was analyzed.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Plaid.OpenApiClient.Models.BusinessDetailsWebsiteAnalysis? WebsiteAnalysis { get => _explicitNullValueWebsiteAnalysis; set { _explicitNullValueWebsiteAnalysis = value; AdditionalData?.Remove("website_analysis"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("website_analysis"); else _explicitNullProperties?.Remove("website_analysis"); } }
+        private global::Soenneker.Plaid.OpenApiClient.Models.BusinessDetailsWebsiteAnalysis? _explicitNullValueWebsiteAnalysis = default!;
+#nullable restore
+#else
+        public global::Soenneker.Plaid.OpenApiClient.Models.BusinessDetailsWebsiteAnalysis WebsiteAnalysis { get => _explicitNullValueWebsiteAnalysis; set { _explicitNullValueWebsiteAnalysis = value; AdditionalData?.Remove("website_analysis"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("website_analysis"); else _explicitNullProperties?.Remove("website_analysis"); } }
+        private global::Soenneker.Plaid.OpenApiClient.Models.BusinessDetailsWebsiteAnalysis _explicitNullValueWebsiteAnalysis = default!;
+#endif
         /// <summary>The business&apos;s website, as the data provider reported it. Holds at most one entry.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -188,7 +200,7 @@ namespace Soenneker.Plaid.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(13)
+            return new Dictionary<string, Action<IParseNode>>(14)
             {
                 { "addresses", n => { Addresses = n.GetCollectionOfObjectValues<global::Soenneker.Plaid.OpenApiClient.Models.BusinessDetailAddress>(global::Soenneker.Plaid.OpenApiClient.Models.BusinessDetailAddress.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "alternative_names", n => { AlternativeNames = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
@@ -202,6 +214,7 @@ namespace Soenneker.Plaid.OpenApiClient.Models
                 { "phone_numbers", n => { PhoneNumbers = n.GetCollectionOfObjectValues<global::Soenneker.Plaid.OpenApiClient.Models.BusinessPhoneNumber>(global::Soenneker.Plaid.OpenApiClient.Models.BusinessPhoneNumber.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "registrations", n => { Registrations = n.GetCollectionOfObjectValues<global::Soenneker.Plaid.OpenApiClient.Models.BusinessRegistration>(global::Soenneker.Plaid.OpenApiClient.Models.BusinessRegistration.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "sec_registrations", n => { SecRegistrations = n.GetCollectionOfObjectValues<global::Soenneker.Plaid.OpenApiClient.Models.BusinessSecRegistration>(global::Soenneker.Plaid.OpenApiClient.Models.BusinessSecRegistration.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "website_analysis", n => { WebsiteAnalysis = n.GetObjectValue<global::Soenneker.Plaid.OpenApiClient.Models.BusinessDetailsWebsiteAnalysis>(global::Soenneker.Plaid.OpenApiClient.Models.BusinessDetailsWebsiteAnalysis.CreateFromDiscriminatorValue); } },
                 { "websites", n => { Websites = n.GetCollectionOfObjectValues<global::Soenneker.Plaid.OpenApiClient.Models.BusinessWebsite>(global::Soenneker.Plaid.OpenApiClient.Models.BusinessWebsite.CreateFromDiscriminatorValue)?.AsList(); } },
             };
         }
@@ -224,6 +237,7 @@ namespace Soenneker.Plaid.OpenApiClient.Models
             writer.WriteCollectionOfObjectValues<global::Soenneker.Plaid.OpenApiClient.Models.BusinessPhoneNumber>("phone_numbers", PhoneNumbers);
             writer.WriteCollectionOfObjectValues<global::Soenneker.Plaid.OpenApiClient.Models.BusinessRegistration>("registrations", Registrations);
             writer.WriteCollectionOfObjectValues<global::Soenneker.Plaid.OpenApiClient.Models.BusinessSecRegistration>("sec_registrations", SecRegistrations);
+            writer.WriteObjectValue<global::Soenneker.Plaid.OpenApiClient.Models.BusinessDetailsWebsiteAnalysis>("website_analysis", WebsiteAnalysis);
             writer.WriteCollectionOfObjectValues<global::Soenneker.Plaid.OpenApiClient.Models.BusinessWebsite>("websites", Websites);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);

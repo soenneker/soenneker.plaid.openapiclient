@@ -34,7 +34,7 @@ namespace Soenneker.Plaid.OpenApiClient.Beta.Issues.V1.Match
         {
         }
         /// <summary>
-        /// Match a Plaid identifier to institution issues that affect it.
+        /// Match a Plaid identifier to institution issues, incidents, announcements, and planned maintenance that affect it.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Plaid.OpenApiClient.Models.BetaIssuesV1MatchResponse"/></returns>
         /// <param name="body">BetaIssuesV1MatchRequest defines the request schema for `/beta/issues/v1/match`.</param>
@@ -59,7 +59,7 @@ namespace Soenneker.Plaid.OpenApiClient.Beta.Issues.V1.Match
             return await RequestAdapter.SendAsync<global::Soenneker.Plaid.OpenApiClient.Models.BetaIssuesV1MatchResponse>(requestInfo, global::Soenneker.Plaid.OpenApiClient.Models.BetaIssuesV1MatchResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Match a Plaid identifier to institution issues that affect it.
+        /// Match a Plaid identifier to institution issues, incidents, announcements, and planned maintenance that affect it.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">BetaIssuesV1MatchRequest defines the request schema for `/beta/issues/v1/match`.</param>

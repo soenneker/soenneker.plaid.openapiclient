@@ -112,15 +112,15 @@ namespace Soenneker.Plaid.OpenApiClient.Models
         public string CheckNumber { get => _explicitNullValueCheckNumber; set { _explicitNullValueCheckNumber = value; AdditionalData?.Remove("check_number"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("check_number"); else _explicitNullProperties?.Remove("check_number"); } }
         private string _explicitNullValueCheckNumber = default!;
 #endif
-        /// <summary>Information describing the intent of the transaction. Most relevant for credit use cases, but not limited to such use cases.See the [`taxonomy csv file`](https://plaid.com/documents/credit-category-taxonomy.csv) for a full list of credit categories.</summary>
+        /// <summary>Information describing the intent of the transaction. Most relevant for credit use cases, but not limited to such use cases.For a full list of credit categories, see the [`V1` taxonomy csv file](https://plaid.com/documents/credit-category-taxonomy.csv) for a `V1` Base Report or the [`V2` taxonomy csv file](https://plaid.com/documents/credit-category-v2-taxonomy.csv) for a `V2` Base Report.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Soenneker.Plaid.OpenApiClient.Models.CreditCategory? CreditCategory { get => _explicitNullValueCreditCategory; set { _explicitNullValueCreditCategory = value; AdditionalData?.Remove("credit_category"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("credit_category"); else _explicitNullProperties?.Remove("credit_category"); } }
-        private global::Soenneker.Plaid.OpenApiClient.Models.CreditCategory? _explicitNullValueCreditCategory = default!;
+        public global::Soenneker.Plaid.OpenApiClient.Models.CraReportGetBaseReportTransactionCreditCategory? CreditCategory { get => _explicitNullValueCreditCategory; set { _explicitNullValueCreditCategory = value; AdditionalData?.Remove("credit_category"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("credit_category"); else _explicitNullProperties?.Remove("credit_category"); } }
+        private global::Soenneker.Plaid.OpenApiClient.Models.CraReportGetBaseReportTransactionCreditCategory? _explicitNullValueCreditCategory = default!;
 #nullable restore
 #else
-        public global::Soenneker.Plaid.OpenApiClient.Models.CreditCategory CreditCategory { get => _explicitNullValueCreditCategory; set { _explicitNullValueCreditCategory = value; AdditionalData?.Remove("credit_category"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("credit_category"); else _explicitNullProperties?.Remove("credit_category"); } }
-        private global::Soenneker.Plaid.OpenApiClient.Models.CreditCategory _explicitNullValueCreditCategory = default!;
+        public global::Soenneker.Plaid.OpenApiClient.Models.CraReportGetBaseReportTransactionCreditCategory CreditCategory { get => _explicitNullValueCreditCategory; set { _explicitNullValueCreditCategory = value; AdditionalData?.Remove("credit_category"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("credit_category"); else _explicitNullProperties?.Remove("credit_category"); } }
+        private global::Soenneker.Plaid.OpenApiClient.Models.CraReportGetBaseReportTransactionCreditCategory _explicitNullValueCreditCategory = default!;
 #endif
         /// <summary>For pending transactions, the date that the transaction occurred; for posted transactions, the date that the transaction posted. Returned in [ISO 8601](https://wikipedia.org/wiki/ISO_8601) format (YYYY-MM-DD).</summary>
         public Date? Date { get => _explicitNullValueDate; set { _explicitNullValueDate = value; AdditionalData?.Remove("date"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("date"); else _explicitNullProperties?.Remove("date"); } }
@@ -243,7 +243,7 @@ namespace Soenneker.Plaid.OpenApiClient.Models
                 { "category", n => { Category = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "category_id", n => { CategoryId = n.GetStringValue(); } },
                 { "check_number", n => { CheckNumber = n.GetStringValue(); } },
-                { "credit_category", n => { CreditCategory = n.GetObjectValue<global::Soenneker.Plaid.OpenApiClient.Models.CreditCategory>(global::Soenneker.Plaid.OpenApiClient.Models.CreditCategory.CreateFromDiscriminatorValue); } },
+                { "credit_category", n => { CreditCategory = n.GetObjectValue<global::Soenneker.Plaid.OpenApiClient.Models.CraReportGetBaseReportTransactionCreditCategory>(global::Soenneker.Plaid.OpenApiClient.Models.CraReportGetBaseReportTransactionCreditCategory.CreateFromDiscriminatorValue); } },
                 { "date", n => { Date = n.GetDateValue(); } },
                 { "date_transacted", n => { DateTransacted = n.GetDateValue(); } },
                 { "iso_currency_code", n => { IsoCurrencyCode = n.GetStringValue(); } },
@@ -270,7 +270,7 @@ namespace Soenneker.Plaid.OpenApiClient.Models
             writer.WriteCollectionOfPrimitiveValues<string>("category", Category);
             writer.WriteStringValue("category_id", CategoryId);
             writer.WriteStringValue("check_number", CheckNumber);
-            writer.WriteObjectValue<global::Soenneker.Plaid.OpenApiClient.Models.CreditCategory>("credit_category", CreditCategory);
+            writer.WriteObjectValue<global::Soenneker.Plaid.OpenApiClient.Models.CraReportGetBaseReportTransactionCreditCategory>("credit_category", CreditCategory);
             writer.WriteDateValue("date", Date);
             writer.WriteDateValue("date_transacted", DateTransacted);
             writer.WriteStringValue("iso_currency_code", IsoCurrencyCode);

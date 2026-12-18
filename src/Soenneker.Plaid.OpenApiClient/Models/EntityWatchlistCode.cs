@@ -71,5 +71,9 @@ namespace Soenneker.Plaid.OpenApiClient.Models
         #pragma warning disable CS1591
         UkHmc,
         #pragma warning restore CS1591
+        [EnumMember(Value = "ADVERSE_MEDIA")]
+        #pragma warning disable CS1591
+        AdverseMedia,
+        #pragma warning restore CS1591
     }
 }

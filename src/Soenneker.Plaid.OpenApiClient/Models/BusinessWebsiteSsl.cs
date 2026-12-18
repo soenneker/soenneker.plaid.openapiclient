@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.Plaid.OpenApiClient.Models
 {
     /// <summary>
-    /// SSL status for the business website.
+    /// Whether the website&apos;s SSL certificate is reported as valid and active. `is_valid` uses `yes` for true, `no` for false, and `no_data` when a result is unavailable. SSL validity does not establish the business&apos;s legitimacy.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class BusinessWebsiteSsl : IAdditionalDataHolder, IParsable
@@ -24,7 +24,7 @@ namespace Soenneker.Plaid.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Tri-state boolean status, where `no_data` indicates the check could not determine a value.</summary>
+        /// <summary>Tri-state boolean status. `yes` means true, `no` means false, and `no_data` means the check could not determine a value.</summary>
         public global::Soenneker.Plaid.OpenApiClient.Models.BusinessCheckBooleanStatus? IsValid { get => _explicitNullValueIsValid; set { _explicitNullValueIsValid = value; AdditionalData?.Remove("is_valid"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("is_valid"); else _explicitNullProperties?.Remove("is_valid"); } }
         private global::Soenneker.Plaid.OpenApiClient.Models.BusinessCheckBooleanStatus? _explicitNullValueIsValid = default!;
         /// <summary>

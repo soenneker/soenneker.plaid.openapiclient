@@ -113,7 +113,7 @@ namespace Soenneker.Plaid.OpenApiClient.Models
         public string IsoCurrencyCode { get => _explicitNullValueIsoCurrencyCode; set { _explicitNullValueIsoCurrencyCode = value; AdditionalData?.Remove("iso_currency_code"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("iso_currency_code"); else _explicitNullProperties?.Remove("iso_currency_code"); } }
         private string _explicitNullValueIsoCurrencyCode = default!;
 #endif
-        /// <summary>Networks eligible for recurring transfers.</summary>
+        /// <summary>Networks eligible for recurring transfers. `rtp` recurring transfers are not enabled by default. To request access, contact your account manager.</summary>
         public global::Soenneker.Plaid.OpenApiClient.Models.TransferRecurringNetwork? Network { get => _explicitNullValueNetwork; set { _explicitNullValueNetwork = value; AdditionalData?.Remove("network"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("network"); else _explicitNullProperties?.Remove("network"); } }
         private global::Soenneker.Plaid.OpenApiClient.Models.TransferRecurringNetwork? _explicitNullValueNetwork = default!;
         /// <summary>A date in [ISO 8601](https://wikipedia.org/wiki/ISO_8601) format (YYYY-MM-DD).The next transfer origination date after bank holiday adjustment.</summary>

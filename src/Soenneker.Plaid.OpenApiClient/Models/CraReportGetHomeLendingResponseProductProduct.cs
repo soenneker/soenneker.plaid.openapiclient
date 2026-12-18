@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace Soenneker.Plaid.OpenApiClient.Models
 {
-    /// <summary>The Home Lending product.</summary>
+    /// <summary>The deprecated product name supplied in the request. Use `cra_home_lending_insights` for new requests.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum CraReportGetHomeLendingResponseProductProduct
     {

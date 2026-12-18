@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.Plaid.OpenApiClient.Models
 {
     /// <summary>
-    /// Data from a government watchlist or PEP list that has been attached to the screening.
+    /// Data from a government watchlist, PEP list, or adverse media coverage that has been attached to the screening.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class WatchlistScreeningHit : IAdditionalDataHolder, IParsable
@@ -18,6 +18,8 @@ namespace Soenneker.Plaid.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
+            if (parseNode.GetChildNode("adverse_media") is null) { _explicitNullValueAdverseMedia = default!; _explicitNullProperties?.Remove("adverse_media"); }
+            else if (parseNode.GetChildNode("adverse_media") is { } nullNodeAdverseMedia && nullNodeAdverseMedia.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AdverseMedia = null;
             if (parseNode.GetChildNode("analysis") is null) { _explicitNullValueAnalysis = default!; _explicitNullProperties?.Remove("analysis"); }
             else if (parseNode.GetChildNode("analysis") is { } nullNodeAnalysis && nullNodeAnalysis.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Analysis = null;
             if (parseNode.GetChildNode("data") is null) { _explicitNullValueData = default!; _explicitNullProperties?.Remove("data"); }
@@ -44,6 +46,16 @@ namespace Soenneker.Plaid.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>The adverse_media property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Plaid.OpenApiClient.Models.WatchlistScreeningHitAdverseMedia? AdverseMedia { get => _explicitNullValueAdverseMedia; set { _explicitNullValueAdverseMedia = value; AdditionalData?.Remove("adverse_media"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("adverse_media"); else _explicitNullProperties?.Remove("adverse_media"); } }
+        private global::Soenneker.Plaid.OpenApiClient.Models.WatchlistScreeningHitAdverseMedia? _explicitNullValueAdverseMedia = default!;
+#nullable restore
+#else
+        public global::Soenneker.Plaid.OpenApiClient.Models.WatchlistScreeningHitAdverseMedia AdverseMedia { get => _explicitNullValueAdverseMedia; set { _explicitNullValueAdverseMedia = value; AdditionalData?.Remove("adverse_media"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("adverse_media"); else _explicitNullProperties?.Remove("adverse_media"); } }
+        private global::Soenneker.Plaid.OpenApiClient.Models.WatchlistScreeningHitAdverseMedia _explicitNullValueAdverseMedia = default!;
+#endif
         /// <summary>Analysis information describing why a screening hit matched the provided user information</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -142,8 +154,9 @@ namespace Soenneker.Plaid.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(11)
+            return new Dictionary<string, Action<IParseNode>>(12)
             {
+                { "adverse_media", n => { AdverseMedia = n.GetObjectValue<global::Soenneker.Plaid.OpenApiClient.Models.WatchlistScreeningHitAdverseMedia>(global::Soenneker.Plaid.OpenApiClient.Models.WatchlistScreeningHitAdverseMedia.CreateFromDiscriminatorValue); } },
                 { "analysis", n => { Analysis = n.GetObjectValue<global::Soenneker.Plaid.OpenApiClient.Models.ScreeningHitAnalysis>(global::Soenneker.Plaid.OpenApiClient.Models.ScreeningHitAnalysis.CreateFromDiscriminatorValue); } },
                 { "data", n => { Data = n.GetObjectValue<global::Soenneker.Plaid.OpenApiClient.Models.ScreeningHitData>(global::Soenneker.Plaid.OpenApiClient.Models.ScreeningHitData.CreateFromDiscriminatorValue); } },
                 { "first_active", n => { FirstActive = n.GetDateTimeOffsetValue(); } },
@@ -164,6 +177,7 @@ namespace Soenneker.Plaid.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteObjectValue<global::Soenneker.Plaid.OpenApiClient.Models.WatchlistScreeningHitAdverseMedia>("adverse_media", AdverseMedia);
             writer.WriteObjectValue<global::Soenneker.Plaid.OpenApiClient.Models.ScreeningHitAnalysis>("analysis", Analysis);
             writer.WriteObjectValue<global::Soenneker.Plaid.OpenApiClient.Models.ScreeningHitData>("data", Data);
             writer.WriteDateTimeOffsetValue("first_active", FirstActive);

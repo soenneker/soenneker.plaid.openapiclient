@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.Plaid.OpenApiClient.Models
 {
     /// <summary>
-    /// Home Lending data returned by `/cra/report/get`.
+    /// Deprecated. Home Lending Insights data returned by `/cra/report/get` for the legacy product name. Use `cra_home_lending_insights` for new requests.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class CraReportGetResponseProductCraReportGetHomeLendingResponseProduct : global::Soenneker.Plaid.OpenApiClient.Models.CraReportGetResponseProduct, IParsable

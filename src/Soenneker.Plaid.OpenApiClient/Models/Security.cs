@@ -200,7 +200,7 @@ namespace Soenneker.Plaid.OpenApiClient.Models
         public global::Soenneker.Plaid.OpenApiClient.Models.OptionContract OptionContract { get => _explicitNullValueOptionContract; set { _explicitNullValueOptionContract = value; AdditionalData?.Remove("option_contract"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("option_contract"); else _explicitNullProperties?.Remove("option_contract"); } }
         private global::Soenneker.Plaid.OpenApiClient.Models.OptionContract _explicitNullValueOptionContract = default!;
 #endif
-        /// <summary>In certain cases, Plaid will provide the ID of another security whose performance resembles this security, typically when the original security has low volume, or when a private security can be modeled with a publicly traded security.</summary>
+        /// <summary>In certain cases, Plaid will provide the ID of another security whose performance resembles this security, typically when the original security has low volume, or when a private security can be modeled with a publicly traded security. The proxy is an automated prediction and is not guaranteed to match this security.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? ProxySecurityId { get => _explicitNullValueProxySecurityId; set { _explicitNullValueProxySecurityId = value; AdditionalData?.Remove("proxy_security_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("proxy_security_id"); else _explicitNullProperties?.Remove("proxy_security_id"); } }

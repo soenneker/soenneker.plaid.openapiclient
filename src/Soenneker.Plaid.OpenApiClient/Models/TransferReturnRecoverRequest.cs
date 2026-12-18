@@ -32,7 +32,7 @@ namespace Soenneker.Plaid.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The amount being recovered (decimal string with two digits of precision e.g. &quot;10.00&quot;). The sum of recovered amounts across calls cannot exceed the guaranteed amount of the original transfer.</summary>
+        /// <summary>The amount being recovered (decimal string with two digits of precision e.g. &quot;10.00&quot;). If this amount would bring the total recovered past the guaranteed amount of the original transfer, only the remaining amount will be debited.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Amount { get => _explicitNullValueAmount; set { _explicitNullValueAmount = value; AdditionalData?.Remove("amount"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("amount"); else _explicitNullProperties?.Remove("amount"); } }

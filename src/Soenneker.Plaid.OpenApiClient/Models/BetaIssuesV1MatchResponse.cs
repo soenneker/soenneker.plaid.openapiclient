@@ -18,17 +18,43 @@ namespace Soenneker.Plaid.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
+            if (parseNode.GetChildNode("announcements") is null) { _explicitNullValueAnnouncements = default!; _explicitNullProperties?.Remove("announcements"); }
+            else if (parseNode.GetChildNode("announcements") is { } nullNodeAnnouncements && nullNodeAnnouncements.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Announcements = null;
+            if (parseNode.GetChildNode("incidents") is null) { _explicitNullValueIncidents = default!; _explicitNullProperties?.Remove("incidents"); }
+            else if (parseNode.GetChildNode("incidents") is { } nullNodeIncidents && nullNodeIncidents.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Incidents = null;
             if (parseNode.GetChildNode("issues") is null) { _explicitNullValueIssues = default!; _explicitNullProperties?.Remove("issues"); }
             else if (parseNode.GetChildNode("issues") is { } nullNodeIssues && nullNodeIssues.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Issues = null;
             if (parseNode.GetChildNode("item_id") is null) { _explicitNullValueItemId = default!; _explicitNullProperties?.Remove("item_id"); }
             else if (parseNode.GetChildNode("item_id") is { } nullNodeItemId && nullNodeItemId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ItemId = null;
+            if (parseNode.GetChildNode("planned_maintenance") is null) { _explicitNullValuePlannedMaintenance = default!; _explicitNullProperties?.Remove("planned_maintenance"); }
+            else if (parseNode.GetChildNode("planned_maintenance") is { } nullNodePlannedMaintenance && nullNodePlannedMaintenance.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PlannedMaintenance = null;
             if (parseNode.GetChildNode("request_id") is null) { _explicitNullValueRequestId = default!; _explicitNullProperties?.Remove("request_id"); }
             else if (parseNode.GetChildNode("request_id") is { } nullNodeRequestId && nullNodeRequestId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RequestId = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Issues matched to the Item. An empty list indicates that no matching issues were found.</summary>
+        /// <summary>Announcements matched to the Item. May be empty.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Soenneker.Plaid.OpenApiClient.Models.SupportApiAnnouncement>? Announcements { get => _explicitNullValueAnnouncements; set { _explicitNullValueAnnouncements = value; AdditionalData?.Remove("announcements"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("announcements"); else _explicitNullProperties?.Remove("announcements"); } }
+        private List<global::Soenneker.Plaid.OpenApiClient.Models.SupportApiAnnouncement>? _explicitNullValueAnnouncements = default!;
+#nullable restore
+#else
+        public List<global::Soenneker.Plaid.OpenApiClient.Models.SupportApiAnnouncement> Announcements { get => _explicitNullValueAnnouncements; set { _explicitNullValueAnnouncements = value; AdditionalData?.Remove("announcements"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("announcements"); else _explicitNullProperties?.Remove("announcements"); } }
+        private List<global::Soenneker.Plaid.OpenApiClient.Models.SupportApiAnnouncement> _explicitNullValueAnnouncements = default!;
+#endif
+        /// <summary>Institution incidents matched to the Item. May be empty.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Soenneker.Plaid.OpenApiClient.Models.SupportApiIncident>? Incidents { get => _explicitNullValueIncidents; set { _explicitNullValueIncidents = value; AdditionalData?.Remove("incidents"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("incidents"); else _explicitNullProperties?.Remove("incidents"); } }
+        private List<global::Soenneker.Plaid.OpenApiClient.Models.SupportApiIncident>? _explicitNullValueIncidents = default!;
+#nullable restore
+#else
+        public List<global::Soenneker.Plaid.OpenApiClient.Models.SupportApiIncident> Incidents { get => _explicitNullValueIncidents; set { _explicitNullValueIncidents = value; AdditionalData?.Remove("incidents"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("incidents"); else _explicitNullProperties?.Remove("incidents"); } }
+        private List<global::Soenneker.Plaid.OpenApiClient.Models.SupportApiIncident> _explicitNullValueIncidents = default!;
+#endif
+        /// <summary>Known issues matched to the Item. May be empty.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Soenneker.Plaid.OpenApiClient.Models.BetaIssuesV1Issue>? Issues { get => _explicitNullValueIssues; set { _explicitNullValueIssues = value; AdditionalData?.Remove("issues"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("issues"); else _explicitNullProperties?.Remove("issues"); } }
@@ -38,7 +64,7 @@ namespace Soenneker.Plaid.OpenApiClient.Models
         public List<global::Soenneker.Plaid.OpenApiClient.Models.BetaIssuesV1Issue> Issues { get => _explicitNullValueIssues; set { _explicitNullValueIssues = value; AdditionalData?.Remove("issues"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("issues"); else _explicitNullProperties?.Remove("issues"); } }
         private List<global::Soenneker.Plaid.OpenApiClient.Models.BetaIssuesV1Issue> _explicitNullValueIssues = default!;
 #endif
-        /// <summary>The identifier of the Item used to match issues.</summary>
+        /// <summary>The identifier of the Item used to match support information.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? ItemId { get => _explicitNullValueItemId; set { _explicitNullValueItemId = value; AdditionalData?.Remove("item_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("item_id"); else _explicitNullProperties?.Remove("item_id"); } }
@@ -47,6 +73,16 @@ namespace Soenneker.Plaid.OpenApiClient.Models
 #else
         public string ItemId { get => _explicitNullValueItemId; set { _explicitNullValueItemId = value; AdditionalData?.Remove("item_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("item_id"); else _explicitNullProperties?.Remove("item_id"); } }
         private string _explicitNullValueItemId = default!;
+#endif
+        /// <summary>Planned maintenance matched to the Item. May be empty.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Soenneker.Plaid.OpenApiClient.Models.SupportApiPlannedMaintenance>? PlannedMaintenance { get => _explicitNullValuePlannedMaintenance; set { _explicitNullValuePlannedMaintenance = value; AdditionalData?.Remove("planned_maintenance"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("planned_maintenance"); else _explicitNullProperties?.Remove("planned_maintenance"); } }
+        private List<global::Soenneker.Plaid.OpenApiClient.Models.SupportApiPlannedMaintenance>? _explicitNullValuePlannedMaintenance = default!;
+#nullable restore
+#else
+        public List<global::Soenneker.Plaid.OpenApiClient.Models.SupportApiPlannedMaintenance> PlannedMaintenance { get => _explicitNullValuePlannedMaintenance; set { _explicitNullValuePlannedMaintenance = value; AdditionalData?.Remove("planned_maintenance"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("planned_maintenance"); else _explicitNullProperties?.Remove("planned_maintenance"); } }
+        private List<global::Soenneker.Plaid.OpenApiClient.Models.SupportApiPlannedMaintenance> _explicitNullValuePlannedMaintenance = default!;
 #endif
         /// <summary>A unique identifier for the request, which can be used for troubleshooting. This identifier, like all Plaid identifiers, is case sensitive.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -81,10 +117,13 @@ namespace Soenneker.Plaid.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(6)
             {
+                { "announcements", n => { Announcements = n.GetCollectionOfObjectValues<global::Soenneker.Plaid.OpenApiClient.Models.SupportApiAnnouncement>(global::Soenneker.Plaid.OpenApiClient.Models.SupportApiAnnouncement.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "incidents", n => { Incidents = n.GetCollectionOfObjectValues<global::Soenneker.Plaid.OpenApiClient.Models.SupportApiIncident>(global::Soenneker.Plaid.OpenApiClient.Models.SupportApiIncident.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "issues", n => { Issues = n.GetCollectionOfObjectValues<global::Soenneker.Plaid.OpenApiClient.Models.BetaIssuesV1Issue>(global::Soenneker.Plaid.OpenApiClient.Models.BetaIssuesV1Issue.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "item_id", n => { ItemId = n.GetStringValue(); } },
+                { "planned_maintenance", n => { PlannedMaintenance = n.GetCollectionOfObjectValues<global::Soenneker.Plaid.OpenApiClient.Models.SupportApiPlannedMaintenance>(global::Soenneker.Plaid.OpenApiClient.Models.SupportApiPlannedMaintenance.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "request_id", n => { RequestId = n.GetStringValue(); } },
             };
         }
@@ -95,8 +134,11 @@ namespace Soenneker.Plaid.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteCollectionOfObjectValues<global::Soenneker.Plaid.OpenApiClient.Models.SupportApiAnnouncement>("announcements", Announcements);
+            writer.WriteCollectionOfObjectValues<global::Soenneker.Plaid.OpenApiClient.Models.SupportApiIncident>("incidents", Incidents);
             writer.WriteCollectionOfObjectValues<global::Soenneker.Plaid.OpenApiClient.Models.BetaIssuesV1Issue>("issues", Issues);
             writer.WriteStringValue("item_id", ItemId);
+            writer.WriteCollectionOfObjectValues<global::Soenneker.Plaid.OpenApiClient.Models.SupportApiPlannedMaintenance>("planned_maintenance", PlannedMaintenance);
             writer.WriteStringValue("request_id", RequestId);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);

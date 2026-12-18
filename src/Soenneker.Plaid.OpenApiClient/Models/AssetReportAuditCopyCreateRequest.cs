@@ -40,7 +40,7 @@ namespace Soenneker.Plaid.OpenApiClient.Models
         public string AssetReportToken { get => _explicitNullValueAssetReportToken; set { _explicitNullValueAssetReportToken = value; AdditionalData?.Remove("asset_report_token"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("asset_report_token"); else _explicitNullProperties?.Remove("asset_report_token"); } }
         private string _explicitNullValueAssetReportToken = default!;
 #endif
-        /// <summary>The `auditor_id` of the third party with whom you would like to share the Asset Report.</summary>
+        /// <summary>The `auditor_id` of the third party with whom you would like to share the Asset Report. If omitted, the Audit Copy is shared with both Fannie Mae and Freddie Mac.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? AuditorId { get => _explicitNullValueAuditorId; set { _explicitNullValueAuditorId = value; AdditionalData?.Remove("auditor_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("auditor_id"); else _explicitNullProperties?.Remove("auditor_id"); } }

@@ -53,7 +53,7 @@ namespace Soenneker.Plaid.OpenApiClient.Models
         public string IsoCurrencyCode { get => _explicitNullValueIsoCurrencyCode; set { _explicitNullValueIsoCurrencyCode = value; AdditionalData?.Remove("iso_currency_code"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("iso_currency_code"); else _explicitNullProperties?.Remove("iso_currency_code"); } }
         private string _explicitNullValueIsoCurrencyCode = default!;
 #endif
-        /// <summary>The historical net monthly income of the highest-ranked income stream. `null` if the user has no income streams.</summary>
+        /// <summary>The estimated net income of the highest-ranked income stream, normalized to a monthly amount and based on historical transactions. This is not the predicted amount of the single payment on `next_payment_date`. `null` if the user has no income streams.</summary>
         public double? NextPaymentAmount { get => _explicitNullValueNextPaymentAmount; set { _explicitNullValueNextPaymentAmount = value; AdditionalData?.Remove("next_payment_amount"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("next_payment_amount"); else _explicitNullProperties?.Remove("next_payment_amount"); } }
         private double? _explicitNullValueNextPaymentAmount = default!;
         /// <summary>The next payment date of the highest-ranked income stream, in ISO 8601 format (YYYY-MM-DD). `null` if the user has no income streams.</summary>

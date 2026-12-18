@@ -173,7 +173,7 @@ namespace Soenneker.Plaid.OpenApiClient.Models
         /// <summary>The customer-facing severity of an issue.</summary>
         public global::Soenneker.Plaid.OpenApiClient.Models.BetaIssuesV1IssueSeverity? Severity { get => _explicitNullValueSeverity; set { _explicitNullValueSeverity = value; AdditionalData?.Remove("severity"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("severity"); else _explicitNullProperties?.Remove("severity"); } }
         private global::Soenneker.Plaid.OpenApiClient.Models.BetaIssuesV1IssueSeverity? _explicitNullValueSeverity = default!;
-        /// <summary>The time the issue began, or null when it is unknown. Only populated for incidents.</summary>
+        /// <summary>The time the issue began, or null when it is unknown.</summary>
         public DateTimeOffset? StartTime { get => _explicitNullValueStartTime; set { _explicitNullValueStartTime = value; AdditionalData?.Remove("start_time"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("start_time"); else _explicitNullProperties?.Remove("start_time"); } }
         private DateTimeOffset? _explicitNullValueStartTime = default!;
         /// <summary>The customer-facing resolution state of an issue.</summary>

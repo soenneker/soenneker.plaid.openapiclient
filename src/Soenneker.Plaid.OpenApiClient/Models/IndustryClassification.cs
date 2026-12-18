@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.Plaid.OpenApiClient.Models
 {
     /// <summary>
-    /// A predicted NAICS industry classification. Null when classification was not requested or no prediction is available.
+    /// A predicted NAICS industry classification, with related MCC and SIC codes describing the business&apos;s activities. `null` when classification was not requested or no prediction is available.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class IndustryClassification : IAdditionalDataHolder, IParsable
@@ -42,7 +42,7 @@ namespace Soenneker.Plaid.OpenApiClient.Models
         public string Code { get => _explicitNullValueCode; set { _explicitNullValueCode = value; AdditionalData?.Remove("code"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("code"); else _explicitNullProperties?.Remove("code"); } }
         private string _explicitNullValueCode = default!;
 #endif
-        /// <summary>Confidence in the business&apos;s industry classification.`high`: High confidence in the classification.`medium`: Moderate confidence in the classification.`low`: Low confidence in the classification.`null`: Confidence is unavailable.</summary>
+        /// <summary>Strength of evidence supporting the predicted industry classification, not a percentage probability or business-risk assessment.`high`: High confidence in the classification.`medium`: Moderate confidence in the classification.`low`: Low confidence based on less conclusive evidence; the prediction may still be correct.`null`: Confidence is unavailable.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Plaid.OpenApiClient.Models.BusinessIndustryConfidence? Confidence { get => _explicitNullValueConfidence; set { _explicitNullValueConfidence = value; AdditionalData?.Remove("confidence"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("confidence"); else _explicitNullProperties?.Remove("confidence"); } }
@@ -62,7 +62,7 @@ namespace Soenneker.Plaid.OpenApiClient.Models
         public string Description { get => _explicitNullValueDescription; set { _explicitNullValueDescription = value; AdditionalData?.Remove("description"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("description"); else _explicitNullProperties?.Remove("description"); } }
         private string _explicitNullValueDescription = default!;
 #endif
-        /// <summary>Related Merchant Category Codes. Empty when no codes are available.</summary>
+        /// <summary>Merchant Category Codes associated with the predicted industry; the processor-assigned MCC may differ. Empty when no codes are available.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Soenneker.Plaid.OpenApiClient.Models.BusinessMerchantCategoryCode>? MccCodes { get => _explicitNullValueMccCodes; set { _explicitNullValueMccCodes = value; AdditionalData?.Remove("mcc_codes"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("mcc_codes"); else _explicitNullProperties?.Remove("mcc_codes"); } }

@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.Plaid.OpenApiClient.Models
 {
     /// <summary>
-    /// Results from the business risk assessment check
+    /// Results from the business risk assessment check. Returned from creation. `score` is `null` until the check finishes (`status` is `waiting_for_prerequisite` or `active`), and for a sole proprietor, where the check doesn&apos;t apply (`status` is `not_applicable`). Missing risk evidence isn&apos;t treated as a failure, so when neither the business search nor website analysis returned risk evidence, `status` is `success` and `score` is `null`.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class BusinessRiskCheck : IAdditionalDataHolder, IParsable
@@ -26,10 +26,10 @@ namespace Soenneker.Plaid.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>A score from 0 to 100 indicating the risk assessment for the business. `null` if no risk score is available for this verification. Industry classification may still be available when the risk score is `null`. A completed check can have `status: failed` and a `null` score when the risk assessment could not be completed; this does not represent a score of zero or a high-risk assessment. Read `status` separately to determine the check outcome; `null` does not mean the check is still running.</summary>
+        /// <summary>Business risk score from 0 to 100. Higher scores indicate lower assessed risk. The score is the one behind `status`: the website risk score when the website risk rating alone failed the check or the business search found no business, a combined score when the business search and website risk scores were weighed together, and otherwise the business search risk score. Interpret the score with the check status and field-level results; it is not a percentage probability. Use `status` to determine the check outcome. `null` means unavailable, not zero: the check hasn&apos;t finished or doesn&apos;t apply, or neither the business search nor website analysis returned risk evidence.</summary>
         public int? Score { get => _explicitNullValueScore; set { _explicitNullValueScore = value; AdditionalData?.Remove("score"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("score"); else _explicitNullProperties?.Remove("score"); } }
         private int? _explicitNullValueScore = default!;
-        /// <summary>Status of the business risk assessment check</summary>
+        /// <summary>Status of the business risk assessment check. The overall verification can fail even when this check reports `success`.`waiting_for_prerequisite`: The check is waiting for an earlier step of the verification to finish.`active`: The check is running and has neither failed nor passed.`success`: The check has completed and passed.`failed`: The check has completed and failed.`not_applicable`: The check doesn&apos;t apply to this verification, such as for a sole proprietor.`manually_approved`: The check&apos;s result was overridden to pass by a reviewer.`manually_rejected`: The check&apos;s result was overridden to fail by a reviewer.</summary>
         public global::Soenneker.Plaid.OpenApiClient.Models.BusinessVerificationStatusRiskCheck? Status { get => _explicitNullValueStatus; set { _explicitNullValueStatus = value; AdditionalData?.Remove("status"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("status"); else _explicitNullProperties?.Remove("status"); } }
         private global::Soenneker.Plaid.OpenApiClient.Models.BusinessVerificationStatusRiskCheck? _explicitNullValueStatus = default!;
         /// <summary>
